@@ -1,0 +1,78 @@
+{
+  "profil": {
+    "nama": "SD Muhammadiyah Al Kautsar Program Khusus Kartasura",
+    "nama_singkat": "SD Muh Al Kautsar PK",
+    "jenis": "AUM pendidikan",
+    "organisasi_induk": "PCM Kartasura",
+    "tagline": "Belum tersedia — lengkapi dari profil resmi sekolah",
+    "tentang": "SD Muhammadiyah Al Kautsar Program Khusus Kartasura merupakan Amal Usaha Muhammadiyah bidang pendidikan di bawah Pimpinan Cabang Muhammadiyah (PCM) Kartasura.",
+    "sejarah": "Belum tersedia — lengkapi dari wawancara atau dokumen profil resmi sekolah.",
+    "visi": "Belum tersedia — lengkapi dari visi resmi sekolah.",
+    "misi": "Belum tersedia — tulis satu misi per baris sesuai dokumen resmi sekolah.",
+    "alamat": "Kartasura, Kabupaten Sukoharjo, Jawa Tengah (lengkapi alamat detail resmi TU)",
+    "telepon": "Belum tersedia",
+    "email": "",
+    "jam_layanan": "Belum tersedia",
+    "gambar_utama": "hero-sekolah.jpg",
+    "angka_1_label": "Siswa Aktif",
+    "angka_1_nilai": "Belum tersedia",
+    "angka_2_label": "Guru & Tendik",
+    "angka_2_nilai": "Belum tersedia",
+    "angka_3_label": "Rombongan Belajar",
+    "angka_3_nilai": "Belum tersedia"
+  },
+  "pengurus": [
+    {
+      "nama": "Belum tersedia (Kepala Sekolah)",
+      "jabatan": "Kepala Sekolah",
+      "periode": "Belum tersedia",
+      "foto": "",
+      "urutan": 1
+    }
+  ],
+  "layanan": [
+    {
+      "nama": "Program Khusus (Lengkapi dari Data Sekolah)",
+      "ringkasan": "Ringkasan program unggulan sekolah sesuai dokumen resmi.",
+      "deskripsi": "Lengkapi deskripsi program unggulan setelah wawancara atau rujukan profil resmi sekolah.",
+      "gambar": "",
+      "urutan": 1
+    }
+  ],
+  "berita": [
+    {
+      "judul": "Draft Awal — Ganti dengan Minimal 7 Berita Riil Sekolah",
+      "ringkasan": "Ganti entri ini dengan berita kegiatan riil SD Muhammadiyah Al Kautsar PK Kartasura beserta sumbernya.",
+      "isi": "Data berita riil minimal 7 artikel agar fitur pagination 6 berita per halaman dapat diuji secara menyeluruh.",
+      "gambar_sampul": "",
+      "tanggal_terbit": "2026-12-01T08:00:00+07:00",
+      "status": "terbit"
+    }
+  ],
+  "agenda": [
+    {
+      "nama_kegiatan": "Agenda Mendatang — Ganti dengan Jadwal Riil Sekolah",
+      "waktu_mulai": "2027-01-15T08:00:00+07:00",
+      "tempat": "SD Muhammadiyah Al Kautsar PK Kartasura",
+      "keterangan": "Lengkapi sesuai kalender akademik atau pengumuman resmi sekolah."
+    },
+    {
+      "nama_kegiatan": "Agenda Terlaksana — Ganti dengan Riwayat Kegiatan Sekolah",
+      "waktu_mulai": "2026-11-10T08:00:00+07:00",
+      "tempat": "SD Muhammadiyah Al Kautsar PK Kartasura",
+      "keterangan": "Lengkapi dengan kegiatan yang sudah terlaksana."
+    }
+  ],
+  "tautan": [
+    {
+      "nama": "Pimpinan Pusat Muhammadiyah",
+      "url": "https://muhammadiyah.or.id",
+      "urutan": 1
+    },
+    {
+      "nama": "Suara Muhammadiyah",
+      "url": "https://suaramuhammadiyah.id",
+      "urutan": 2
+    }
+  ]
+}
