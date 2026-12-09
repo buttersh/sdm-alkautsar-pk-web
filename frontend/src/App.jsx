@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
+import ProtectedRoute from "./components/ProtectedRoute";
 import BerandaPage from "./pages/BerandaPage";
 import ProfilPage from "./pages/ProfilPage";
 import LayananPage from "./pages/LayananPage";
@@ -8,21 +9,9 @@ import BeritaPage from "./pages/BeritaPage";
 import BeritaDetailPage from "./pages/BeritaDetailPage";
 import AgendaPage from "./pages/AgendaPage";
 import KontakPage from "./pages/KontakPage";
+import MasukPage from "./pages/MasukPage";
+import KelolaPage from "./pages/KelolaPage";
 import NotFoundPage from "./pages/NotFoundPage";
-
-function PlaceholderPengurus() {
-  return (
-    <div className="container section">
-      <div className="panel" style={{ maxWidth: "560px", marginInline: "auto" }}>
-        <h1>Halaman Pengurus</h1>
-        <p style={{ color: "var(--text-muted)", marginBottom: 0 }}>
-          Modul login dan dashboard pengurus akan diaktifkan pada tahap
-          berikutnya.
-        </p>
-      </div>
-    </div>
-  );
-}
 
 export default function App() {
   return (
@@ -36,8 +25,15 @@ export default function App() {
         <Route path="/berita/:slug" element={<BeritaDetailPage />} />
         <Route path="/agenda" element={<AgendaPage />} />
         <Route path="/kontak" element={<KontakPage />} />
-        <Route path="/masuk" element={<PlaceholderPengurus />} />
-        <Route path="/kelola" element={<PlaceholderPengurus />} />
+        <Route path="/masuk" element={<MasukPage />} />
+        <Route
+          path="/kelola"
+          element={
+            <ProtectedRoute>
+              <KelolaPage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
