@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { User } from "lucide-react";
+import { Download, FileText, User } from "lucide-react";
 import { apiFetch } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { ErrorState, LoadingState } from "../components/StatusBox";
@@ -84,6 +84,45 @@ export default function ProfilPage() {
                 )}
               </section>
             </div>
+
+            <section className="panel organization-document">
+              <div className="section-head">
+                <div>
+                  <h2>Struktur Organisasi 2026/2027</h2>
+                  <p>
+                    Dokumen resmi struktur organisasi SDIT Muhammadiyah
+                    Al-Kautsar Tahun Ajaran 2026/2027.
+                  </p>
+                </div>
+                <a
+                  className="btn btn-primary"
+                  href="/struktur-organisasi-2026-2027.pdf"
+                  download="Struktur-Organisasi-SDIT-Al-Kautsar-2026-2027.pdf"
+                >
+                  <Download size={18} />
+                  Unduh PDF
+                </a>
+              </div>
+
+              <div className="organization-document-preview">
+                <iframe
+                  src="/struktur-organisasi-2026-2027.pdf#view=FitH"
+                  title="Struktur Organisasi SDIT Muhammadiyah Al-Kautsar 2026/2027"
+                />
+              </div>
+              <p className="document-fallback">
+                <FileText size={16} />
+                Pratinjau tidak tampil?{" "}
+                <a
+                  href="/struktur-organisasi-2026-2027.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  buka dokumen di tab baru
+                </a>
+                .
+              </p>
+            </section>
 
             <section>
               <div className="section-head">
