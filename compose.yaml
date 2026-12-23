@@ -1,45 +1,52 @@
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:17-alpine
     restart: unless-stopped
-    env_file:
-      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sdm_alkautsar}
+      POSTGRES_USER: ${POSTGRES_USER:-sdm_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sdm_local_dev_only}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sdm_user} -d ${POSTGRES_DB:-sdm_alkautsar}"]
       interval: 5s
       timeout: 5s
       retries: 5
 
-  backend:
+  api:
     build:
       context: ./backend
     restart: unless-stopped
     env_file:
-      - .env
+      - path: .env
+        required: false
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      SECRET_KEY: ${SECRET_KEY:-docker-local-dev-secret-key-not-for-production-only}
+      DEBUG: ${DEBUG:-False}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,api}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-http://localhost:8000,http://127.0.0.1:8000,http://localhost:3000}
+      DATABASE_URL: postgres://${POSTGRES_USER:-sdm_user}:${POSTGRES_PASSWORD:-sdm_local_dev_only}@db:5432/${POSTGRES_DB:-sdm_alkautsar}
+    ports:
+      - "8000:8000"
     volumes:
-      - ./backend/media:/app/media
+      - media_data:/app/media
     depends_on:
       db:
         condition: service_healthy
-    expose:
-      - "8000"
 
-  frontend:
+  web:
     build:
       context: ./frontend
       args:
-        VITE_API_URL: ${VITE_API_URL:-http://localhost:8080}
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
     restart: unless-stopped
     ports:
-      - "8080:80"
-    volumes:
-      - ./backend/media:/app/media:ro
+      - "3000:80"
     depends_on:
-      - backend
+      - api
 
 volumes:
   postgres_data:
+  media_data:

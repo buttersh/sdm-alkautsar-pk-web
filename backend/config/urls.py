@@ -18,7 +18,7 @@ urlpatterns = [
 ]
 
 # Layani file media lokal / Docker volume jika object storage S3 belum aktif
-if not settings.AWS_STORAGE_BUCKET_NAME:
+if not getattr(settings, "AWS_STORAGE_BUCKET_NAME", ""):
     urlpatterns += [
         re_path(r"^media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT}),
     ]
