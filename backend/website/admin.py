@@ -10,8 +10,8 @@ from .models import (
     TautanTerkait,
 )
 
-admin.site.site_header = "Admin Website SD Muhammadiyah Al Kautsar PK Kartasura"
-admin.site.site_title = "Admin SD Muh Al Kautsar PK"
+admin.site.site_header = "Admin Website SDIT Muhammadiyah Al-Kautsar Kartasura"
+admin.site.site_title = "Admin SDIT Muh Al-Kautsar"
 admin.site.index_title = "Pengelolaan Konten Website"
 
 
@@ -69,6 +69,9 @@ class PesanMasukAdmin(admin.ModelAdmin):
         return False
 
     def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
         return False
 
 

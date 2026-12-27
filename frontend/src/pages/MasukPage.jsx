@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Lock, LogIn } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function MasukPage() {
-  const { isAuthenticated, login, sessionMessage, setSessionMessage } = useAuth();
+  const { isAuthenticated, login, sessionMessage, setSessionMessage } =
+    useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -16,7 +17,7 @@ export default function MasukPage() {
 
   usePageMeta(
     "Masuk Pengurus",
-    "Halaman login pengurus SD Muhammadiyah Al Kautsar PK Kartasura untuk mengelola berita dan pesan masuk."
+    "Halaman login pengurus SDIT Muhammadiyah Al-Kautsar Kartasura untuk mengelola berita dan pesan masuk."
   );
 
   const destination = location.state?.from?.pathname || "/kelola";
@@ -70,8 +71,8 @@ export default function MasukPage() {
           </h1>
         </div>
         <p style={{ color: "var(--text-muted)", marginBottom: "1.5rem" }}>
-          Gunakan akun pengurus yang terdaftar di sistem untuk mengelola berita
-          dan membaca pesan masuk.
+          Gunakan akun pengurus (staf) yang terdaftar di sistem untuk mengelola
+          berita dan membaca pesan masuk.
         </p>
 
         {sessionMessage && (

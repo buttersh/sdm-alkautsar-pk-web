@@ -1,36 +1,95 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Calendar, MapPin } from "lucide-react";
 import { apiFetch, formatTanggal } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { ErrorState, LoadingState } from "../components/StatusBox";
 
+function AgendaCard({ item, isUpcoming }) {
+  return (
+    <article className="card">
+      <div className="card-body">
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "0.5rem",
+            marginBottom: "0.5rem",
+            flexWrap: "wrap",
+          }}
+        >
+          <span className="card-meta" style={{ marginBottom: 0 }}>
+            <Calendar size={14} />
+            {formatTanggal(item.waktu_mulai, true)} WIB
+          </span>
+          <span
+            className={`badge ${isUpcoming ? "badge-terbit" : "badge-draf"}`}
+          >
+            {isUpcoming ? "Akan Datang" : "Sudah Terlaksana"}
+          </span>
+        </div>
+        <h3 className="card-title">{item.nama_kegiatan}</h3>
+        <p className="card-meta">
+          <MapPin size={14} />
+          <span>{item.tempat}</span>
+        </p>
+        {item.keterangan && (
+          <p className="card-text prose">{item.keterangan}</p>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export default function AgendaPage() {
-  const [tab, setTab] = useState("akan-datang");
-  const [items, setItems] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [filter, setFilter] = useState("semua");
+  const [reloadKey, setReloadKey] = useState(0);
+  const [state, setState] = useState({
+    loading: true,
+    error: "",
+    akanDatang: [],
+    selesai: [],
+  });
 
   usePageMeta(
     "Agenda Kegiatan",
-    "Jadwal kegiatan mendatang dan arsip kegiatan terlaksana SD Muhammadiyah Al Kautsar PK Kartasura."
+    "Jadwal kegiatan mendatang dan arsip kegiatan terlaksana SDIT Muhammadiyah Al-Kautsar Kartasura."
   );
 
-  const loadData = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const res = await apiFetch(`/api/agenda/?waktu=${tab}`);
-      setItems(Array.isArray(res) ? res : []);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }, [tab]);
-
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    let active = true;
+    Promise.all([
+      apiFetch("/api/agenda/?waktu=akan-datang"),
+      apiFetch("/api/agenda/?waktu=selesai"),
+    ])
+      .then(([upcomingRes, pastRes]) => {
+        if (!active) return;
+        setState({
+          loading: false,
+          error: "",
+          akanDatang: Array.isArray(upcomingRes) ? upcomingRes : [],
+          selesai: Array.isArray(pastRes) ? pastRes : [],
+        });
+      })
+      .catch((err) => {
+        if (!active) return;
+        setState((prev) => ({
+          ...prev,
+          loading: false,
+          error: err.message,
+        }));
+      });
+    return () => {
+      active = false;
+    };
+  }, [reloadKey]);
+
+  function handleRetry() {
+    setState((prev) => ({ ...prev, loading: true, error: "" }));
+    setReloadKey((k) => k + 1);
+  }
+
+  const { loading, error, akanDatang, selesai } = state;
 
   return (
     <>
@@ -49,78 +108,92 @@ export default function AgendaPage() {
           style={{
             display: "flex",
             gap: "0.65rem",
-            marginBottom: "1.75rem",
+            marginBottom: "2rem",
             flexWrap: "wrap",
           }}
         >
           <button
             type="button"
             className={`btn ${
-              tab === "akan-datang" ? "btn-primary" : "btn-outline"
+              filter === "semua" ? "btn-primary" : "btn-outline"
             }`}
-            onClick={() => setTab("akan-datang")}
+            onClick={() => setFilter("semua")}
           >
-            Akan Datang
+            Semua ({akanDatang.length + selesai.length})
           </button>
           <button
             type="button"
             className={`btn ${
-              tab === "selesai" ? "btn-primary" : "btn-outline"
+              filter === "akan-datang" ? "btn-primary" : "btn-outline"
             }`}
-            onClick={() => setTab("selesai")}
+            onClick={() => setFilter("akan-datang")}
           >
-            Sudah Selesai
+            Akan Datang ({akanDatang.length})
+          </button>
+          <button
+            type="button"
+            className={`btn ${
+              filter === "selesai" ? "btn-primary" : "btn-outline"
+            }`}
+            onClick={() => setFilter("selesai")}
+          >
+            Sudah Terlaksana ({selesai.length})
           </button>
         </div>
 
         {loading ? (
           <LoadingState text="Memuat daftar agenda..." />
         ) : error ? (
-          <ErrorState message={error} onRetry={loadData} />
-        ) : items.length === 0 ? (
-          <div className="panel">
-            {tab === "akan-datang"
-              ? "Belum ada agenda mendatang yang terjadwal."
-              : "Belum ada riwayat agenda yang selesai."}
-          </div>
+          <ErrorState message={error} onRetry={handleRetry} />
         ) : (
-          <div className="card-grid-2">
-            {items.map((item) => (
-              <article key={item.id} className="card">
-                <div className="card-body">
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      gap: "0.5rem",
-                      marginBottom: "0.5rem",
-                      flexWrap: "wrap",
-                    }}
-                  >
-                    <span className="card-meta" style={{ marginBottom: 0 }}>
-                      <Calendar size={14} />
-                      {formatTanggal(item.waktu_mulai, true)} WIB
-                    </span>
-                    <span
-                      className={`badge ${
-                        tab === "akan-datang" ? "badge-terbit" : "badge-draf"
-                      }`}
-                    >
-                      {tab === "akan-datang" ? "Akan Datang" : "Selesai"}
-                    </span>
+          <div style={{ display: "grid", gap: "2.75rem" }}>
+            {(filter === "semua" || filter === "akan-datang") && (
+              <section>
+                <div className="section-head">
+                  <div>
+                    <h2>Agenda Akan Datang</h2>
+                    <p>Diurutkan dari jadwal kegiatan terdekat.</p>
                   </div>
-                  <h2 className="card-title">{item.nama_kegiatan}</h2>
-                  <p className="card-meta">
-                    <MapPin size={14} />
-                    <span>{item.tempat}</span>
-                  </p>
-                  {item.keterangan && (
-                    <p className="card-text prose">{item.keterangan}</p>
-                  )}
                 </div>
-              </article>
-            ))}
+                {akanDatang.length === 0 ? (
+                  <div className="panel">
+                    Belum ada agenda mendatang yang terjadwal.
+                  </div>
+                ) : (
+                  <div className="card-grid-2">
+                    {akanDatang.map((item) => (
+                      <AgendaCard key={item.id} item={item} isUpcoming />
+                    ))}
+                  </div>
+                )}
+              </section>
+            )}
+
+            {(filter === "semua" || filter === "selesai") && (
+              <section>
+                <div className="section-head">
+                  <div>
+                    <h2>Agenda Sudah Terlaksana</h2>
+                    <p>Diurutkan dari kegiatan terbaru yang telah berlangsung.</p>
+                  </div>
+                </div>
+                {selesai.length === 0 ? (
+                  <div className="panel">
+                    Belum ada riwayat agenda yang terlaksana.
+                  </div>
+                ) : (
+                  <div className="card-grid-2">
+                    {selesai.map((item) => (
+                      <AgendaCard
+                        key={item.id}
+                        item={item}
+                        isUpcoming={false}
+                      />
+                    ))}
+                  </div>
+                )}
+              </section>
+            )}
           </div>
         )}
       </div>

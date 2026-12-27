@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { apiFetch } from "../lib/api";
@@ -6,31 +6,46 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { ErrorState, LoadingState } from "../components/StatusBox";
 
 export default function LayananPage() {
-  const [layanan, setLayanan] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
+  const [state, setState] = useState({
+    loading: true,
+    error: "",
+    layanan: [],
+  });
 
   usePageMeta(
     "Program & Layanan",
-    "Daftar program khusus dan layanan pendidikan di SD Muhammadiyah Al Kautsar PK Kartasura."
+    "Daftar program unggulan, tahfidz, ICP, ekstrakurikuler, dan layanan pendidikan SDIT Muhammadiyah Al-Kautsar Kartasura."
   );
 
-  const loadData = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const res = await apiFetch("/api/layanan/");
-      setLayanan(Array.isArray(res) ? res : []);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    let active = true;
+    apiFetch("/api/layanan/")
+      .then((res) => {
+        if (!active) return;
+        setState({
+          loading: false,
+          error: "",
+          layanan: Array.isArray(res) ? res : [],
+        });
+      })
+      .catch((err) => {
+        if (!active) return;
+        setState((prev) => ({
+          ...prev,
+          loading: false,
+          error: err.message,
+        }));
+      });
+    return () => {
+      active = false;
+    };
+  }, [reloadKey]);
+
+  function handleRetry() {
+    setState((prev) => ({ ...prev, loading: true, error: "" }));
+    setReloadKey((k) => k + 1);
+  }
 
   return (
     <>
@@ -38,28 +53,29 @@ export default function LayananPage() {
         <div className="container">
           <h1>Program &amp; Layanan</h1>
           <p>
-            Berbagai layanan pendidikan, pembinaan keislaman, dan pengembangan
-            potensi siswa yang tersedia di sekolah.
+            Berbagai layanan pendidikan, pembinaan keislaman, ekstrakurikuler,
+            dan pengembangan potensi peserta didik di SDIT Muhammadiyah
+            Al-Kautsar Kartasura.
           </p>
         </div>
       </section>
 
       <div className="container section">
-        {loading ? (
+        {state.loading ? (
           <LoadingState text="Memuat daftar layanan..." />
-        ) : error ? (
-          <ErrorState message={error} onRetry={loadData} />
-        ) : layanan.length === 0 ? (
+        ) : state.error ? (
+          <ErrorState message={state.error} onRetry={handleRetry} />
+        ) : state.layanan.length === 0 ? (
           <div className="panel">Data layanan belum tersedia.</div>
         ) : (
           <div className="card-grid">
-            {layanan.map((item) => (
+            {state.layanan.map((item) => (
               <article key={item.id} className="card">
                 <div className="card-img-wrap">
                   {item.gambar ? (
                     <img src={item.gambar} alt={item.nama} />
                   ) : (
-                    <div className="card-img-fallback">Program Khusus</div>
+                    <div className="card-img-fallback">Program Unggulan</div>
                   )}
                 </div>
                 <div className="card-body">

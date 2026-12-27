@@ -1,5 +1,5 @@
-const RAW_API_URL = import.meta.env.VITE_API_URL || "";
-export const API_BASE_URL = RAW_API_URL.replace(/\/+$/, "");
+const RAW_API_URL = (import.meta.env.VITE_API_URL || "").trim();
+export const API_BASE_URL = RAW_API_URL.replace(/\/+$/, "").replace(/\/api$/i, "");
 
 const ACCESS_KEY = "sdm_access_token";
 const REFRESH_KEY = "sdm_refresh_token";

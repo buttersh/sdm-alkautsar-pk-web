@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Calendar, Search, X } from "lucide-react";
 import { apiFetch, formatTanggal } from "../lib/api";
@@ -9,66 +9,86 @@ const PAGE_SIZE = 6;
 
 export default function BeritaPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const page = Number(searchParams.get("page") || "1");
-  const activeSearch = searchParams.get("search") || "";
+  const rawPage = Number(searchParams.get("page") || "1");
+  const page = Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
+  const activeQuery = (
+    searchParams.get("q") ??
+    searchParams.get("search") ??
+    ""
+  ).trim();
 
-  const [keyword, setKeyword] = useState(activeSearch);
-  const [result, setResult] = useState({
-    count: 0,
-    next: null,
-    previous: null,
-    results: [],
+  const [reloadKey, setReloadKey] = useState(0);
+  const [state, setState] = useState({
+    key: "",
+    error: "",
+    result: {
+      count: 0,
+      next: null,
+      previous: null,
+      results: [],
+    },
   });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+
+  const currentKey = `${page}:${activeQuery}:${reloadKey}`;
+  const loading = state.key !== currentKey;
+  const error = loading ? "" : state.error;
+  const result = state.result;
 
   usePageMeta(
-    "Berita & Informasi",
-    "Berita kegiatan, prestasi, dan pengumuman resmi SD Muhammadiyah Al Kautsar PK Kartasura."
+    activeQuery
+      ? `Cari Berita: ${activeQuery}`
+      : page > 1
+      ? `Berita & Informasi (Halaman ${page})`
+      : "Berita & Informasi",
+    "Berita kegiatan, prestasi, dan pengumuman SDIT Muhammadiyah Al-Kautsar Kartasura."
   );
 
   useEffect(() => {
-    setKeyword(activeSearch);
-  }, [activeSearch]);
+    let active = true;
+    const qs = new URLSearchParams();
+    if (page > 1) qs.set("page", String(page));
+    if (activeQuery) qs.set("search", activeQuery);
+    const query = qs.toString() ? `?${qs.toString()}` : "";
 
-  const loadData = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const qs = new URLSearchParams();
-      if (page > 1) qs.set("page", String(page));
-      if (activeSearch) qs.set("search", activeSearch);
-      const query = qs.toString() ? `?${qs.toString()}` : "";
-      const data = await apiFetch(`/api/berita/${query}`);
-      setResult(data);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }, [page, activeSearch]);
-
-  useEffect(() => {
-    loadData();
-  }, [loadData]);
+    apiFetch(`/api/berita/${query}`)
+      .then((data) => {
+        if (!active) return;
+        setState({
+          key: currentKey,
+          error: "",
+          result: data,
+        });
+      })
+      .catch((err) => {
+        if (!active) return;
+        setState((prev) => ({
+          ...prev,
+          key: currentKey,
+          error: err.message,
+        }));
+      });
+    return () => {
+      active = false;
+    };
+  }, [page, activeQuery, currentKey]);
 
   function handleSearchSubmit(e) {
     e.preventDefault();
-    const trimmed = keyword.trim();
+    const formData = new FormData(e.currentTarget);
+    const trimmed = String(formData.get("q") || "").trim();
     const nextParams = {};
-    if (trimmed) nextParams.search = trimmed;
+    if (trimmed) nextParams.q = trimmed;
     setSearchParams(nextParams);
   }
 
   function handleResetSearch() {
-    setKeyword("");
     setSearchParams({});
   }
 
   function goToPage(targetPage) {
     const nextParams = {};
-    if (activeSearch) nextParams.search = activeSearch;
     if (targetPage > 1) nextParams.page = String(targetPage);
+    if (activeQuery) nextParams.q = activeQuery;
     setSearchParams(nextParams);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -82,25 +102,29 @@ export default function BeritaPage() {
           <h1>Berita &amp; Pengumuman</h1>
           <p>
             Kabar terbaru seputar kegiatan pembelajaran, prestasi, dan informasi
-            resmi sekolah.
+            SDIT Muhammadiyah Al-Kautsar Kartasura.
           </p>
         </div>
       </section>
 
       <div className="container section">
-        <form className="search-bar" onSubmit={handleSearchSubmit}>
+        <form
+          key={activeQuery}
+          className="search-bar"
+          onSubmit={handleSearchSubmit}
+        >
           <input
+            name="q"
             type="search"
             className="form-control"
             placeholder="Cari judul atau isi berita..."
             aria-label="Cari berita"
-            value={keyword}
-            onChange={(e) => setKeyword(e.target.value)}
+            defaultValue={activeQuery}
           />
           <button type="submit" className="btn btn-primary">
             <Search size={16} /> Cari
           </button>
-          {activeSearch && (
+          {activeQuery && (
             <button
               type="button"
               className="btn btn-outline"
@@ -111,20 +135,23 @@ export default function BeritaPage() {
           )}
         </form>
 
-        {activeSearch && !loading && !error && (
+        {activeQuery && !loading && !error && (
           <p style={{ color: "var(--text-muted)", marginBottom: "1.25rem" }}>
             Menampilkan <strong>{result.count}</strong> hasil untuk kata kunci{" "}
-            <strong>&ldquo;{activeSearch}&rdquo;</strong>.
+            <strong>&ldquo;{activeQuery}&rdquo;</strong>.
           </p>
         )}
 
         {loading ? (
           <LoadingState text="Memuat daftar berita..." />
         ) : error ? (
-          <ErrorState message={error} onRetry={loadData} />
+          <ErrorState
+            message={error}
+            onRetry={() => setReloadKey((k) => k + 1)}
+          />
         ) : result.results.length === 0 ? (
           <div className="panel">
-            {activeSearch
+            {activeQuery
               ? "Tidak ditemukan berita yang sesuai dengan kata kunci tersebut."
               : "Belum ada berita yang diterbitkan."}
           </div>
@@ -170,10 +197,23 @@ export default function BeritaPage() {
                 >
                   Sebelumnya
                 </button>
-                <span style={{ fontSize: "0.9rem", color: "var(--text-muted)" }}>
-                  Halaman <strong>{page}</strong> dari{" "}
-                  <strong>{totalPages}</strong>
-                </span>
+                <div className="page-numbers">
+                  {Array.from({ length: totalPages }, (_, idx) => idx + 1).map(
+                    (num) => (
+                      <button
+                        key={num}
+                        type="button"
+                        className={`btn btn-sm ${
+                          num === page ? "btn-primary" : "btn-outline"
+                        }`}
+                        aria-current={num === page ? "page" : undefined}
+                        onClick={() => goToPage(num)}
+                      >
+                        {num}
+                      </button>
+                    )
+                  )}
+                </div>
                 <button
                   type="button"
                   className="btn btn-outline btn-sm"

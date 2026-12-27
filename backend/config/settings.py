@@ -1,6 +1,7 @@
 import os
 from datetime import timedelta
 from pathlib import Path
+from urllib.parse import urlparse
 
 import dj_database_url
 from dotenv import load_dotenv
@@ -73,14 +74,24 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-# Database: SQLite lokal, PostgreSQL (Supabase/Neon) di produksi/Docker
+# Database: SQLite lokal, PostgreSQL (Docker lokal / Supabase / Neon) di produksi
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
-if os.environ.get("DATABASE_URL"):
+if DATABASE_URL:
+    parsed_db = urlparse(DATABASE_URL)
+    is_local_db = parsed_db.hostname in {"db", "localhost", "127.0.0.1"}
+    ssl_env = os.getenv("DB_SSL_REQUIRE", "").strip().lower()
+    if ssl_env in ("true", "1", "yes"):
+        ssl_require = True
+    elif ssl_env in ("false", "0", "no"):
+        ssl_require = False
+    else:
+        ssl_require = not is_local_db
+
     DATABASES = {
         "default": dj_database_url.config(
-            default=os.environ["DATABASE_URL"],
+            default=DATABASE_URL,
             conn_max_age=0,
-            ssl_require=True,
+            ssl_require=ssl_require,
         )
     }
     DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
@@ -166,8 +177,8 @@ SIMPLE_JWT = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "API Website SD Muhammadiyah Al Kautsar PK Kartasura",
-    "DESCRIPTION": "REST API profil, pengurus, layanan/program, berita, agenda, pesan masuk, dan tautan terkait.",
+    "TITLE": "API Website SDIT Muhammadiyah Al-Kautsar Kartasura",
+    "DESCRIPTION": "REST API profil, pengurus, layanan/program, berita, agenda, pesan masuk, dan tautan terkait SDIT Muhammadiyah Al-Kautsar Kartasura.",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
 }

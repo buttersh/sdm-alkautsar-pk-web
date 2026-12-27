@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   CheckCircle2,
   Circle,
   Edit3,
   ExternalLink,
+  Image as ImageIcon,
   LogOut,
   Mail,
   Newspaper,
@@ -14,13 +15,13 @@ import {
   X,
 } from "lucide-react";
 import { apiFetch, formatTanggal } from "../lib/api";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { ErrorState, LoadingState } from "../components/StatusBox";
 
-// Sesuaikan jika prefix router di backend/website/urls.py berbeda
 const BERITA_KELOLA_URL = "/api/kelola/berita/";
 const PESAN_KELOLA_URL = "/api/kelola/pesan/";
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024; // 4 MB (aman di bawah batas 4,5 MB Vercel)
 
 function toDatetimeLocalValue(isoString) {
   const date = isoString ? new Date(isoString) : new Date();
@@ -47,6 +48,7 @@ export default function KelolaPage() {
   const fileInputRef = useRef(null);
 
   const [activeTab, setActiveTab] = useState("berita");
+  const [reloadKey, setReloadKey] = useState(0);
   const [beritaList, setBeritaList] = useState([]);
   const [pesanList, setPesanList] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -57,6 +59,7 @@ export default function KelolaPage() {
   const [editingItem, setEditingItem] = useState(null);
   const [form, setForm] = useState(createEmptyForm);
   const [selectedFile, setSelectedFile] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState({ type: "", text: "" });
@@ -64,55 +67,74 @@ export default function KelolaPage() {
 
   usePageMeta(
     "Dashboard Pengurus",
-    "Kelola berita sekolah dan pantau pesan masuk dari pengunjung."
+    "Kelola berita sekolah dan pantau pesan masuk pengunjung SDIT Muhammadiyah Al-Kautsar Kartasura."
   );
 
-  const loadAll = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const [beritaRes, pesanRes] = await Promise.all([
-        apiFetch(BERITA_KELOLA_URL, { auth: true }),
-        apiFetch(PESAN_KELOLA_URL, { auth: true }),
-      ]);
-      const beritaItems = Array.isArray(beritaRes)
-        ? beritaRes
-        : beritaRes?.results || [];
-      const pesanItems = Array.isArray(pesanRes)
-        ? pesanRes
-        : pesanRes?.results || [];
-
-      setBeritaList(beritaItems);
-      setPesanList(pesanItems);
-    } catch (err) {
-      if (err.status === 403) {
-        setError(
-          "Akun ini tidak memiliki izin pengurus (is_staff). Masuk menggunakan akun pengurus yang terdaftar."
-        );
-      } else {
-        setError(err.message);
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      apiFetch(BERITA_KELOLA_URL, { auth: true }),
+      apiFetch(PESAN_KELOLA_URL, { auth: true }),
+    ])
+      .then(([beritaRes, pesanRes]) => {
+        if (!active) return;
+        const beritaItems = Array.isArray(beritaRes)
+          ? beritaRes
+          : beritaRes?.results || [];
+        const pesanItems = Array.isArray(pesanRes)
+          ? pesanRes
+          : pesanRes?.results || [];
+        setBeritaList(beritaItems);
+        setPesanList(pesanItems);
+        setError("");
+        setLoading(false);
+      })
+      .catch((err) => {
+        if (!active) return;
+        if (err.status === 403) {
+          setError(
+            "Akun ini tidak memiliki izin pengurus (is_staff). Masuk menggunakan akun pengurus yang terdaftar."
+          );
+        } else {
+          setError(err.message);
+        }
+        setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [reloadKey]);
 
   useEffect(() => {
-    loadAll();
-  }, [loadAll]);
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
+
+  function triggerReload() {
+    setLoading(true);
+    setError("");
+    setReloadKey((k) => k + 1);
+  }
 
   function handleLogout() {
     logout();
     navigate("/masuk", { replace: true });
   }
 
+  function clearSelectedFile() {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl("");
+    setSelectedFile(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }
+
   function openCreateForm() {
     setEditingItem(null);
     setForm(createEmptyForm());
-    setSelectedFile(null);
+    clearSelectedFile();
     setFieldErrors({});
     setFeedback({ type: "", text: "" });
-    if (fileInputRef.current) fileInputRef.current.value = "";
     setShowForm(true);
   }
 
@@ -125,10 +147,9 @@ export default function KelolaPage() {
       status: item.status || "terbit",
       tanggal_terbit: toDatetimeLocalValue(item.tanggal_terbit),
     });
-    setSelectedFile(null);
+    clearSelectedFile();
     setFieldErrors({});
     setFeedback({ type: "", text: "" });
-    if (fileInputRef.current) fileInputRef.current.value = "";
     setShowForm(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -136,7 +157,7 @@ export default function KelolaPage() {
   function closeForm() {
     setShowForm(false);
     setEditingItem(null);
-    setSelectedFile(null);
+    clearSelectedFile();
     setFieldErrors({});
   }
 
@@ -146,6 +167,42 @@ export default function KelolaPage() {
     if (fieldErrors[name]) {
       setFieldErrors((prev) => ({ ...prev, [name]: undefined }));
     }
+  }
+
+  function handleFileChange(e) {
+    const file = e.target.files?.[0] || null;
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl("");
+
+    if (!file) {
+      setSelectedFile(null);
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      setSelectedFile(null);
+      setFieldErrors((prev) => ({
+        ...prev,
+        gambar_sampul: "Berkas harus berupa gambar (JPG, PNG, atau WebP).",
+      }));
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+
+    if (file.size > MAX_IMAGE_BYTES) {
+      setSelectedFile(null);
+      setFieldErrors((prev) => ({
+        ...prev,
+        gambar_sampul:
+          "Ukuran gambar maksimal 4 MB. Silakan kompres gambar terlebih dahulu.",
+      }));
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+
+    setFieldErrors((prev) => ({ ...prev, gambar_sampul: undefined }));
+    setSelectedFile(file);
+    setPreviewUrl(URL.createObjectURL(file));
   }
 
   async function handleSaveBerita(e) {
@@ -202,7 +259,7 @@ export default function KelolaPage() {
           ? "Perubahan berita berhasil disimpan."
           : "Berita baru berhasil ditambahkan.",
       });
-      await loadAll();
+      triggerReload();
     } catch (err) {
       if (err.status === 400 && err.data && typeof err.data === "object") {
         const mapped = {};
@@ -295,7 +352,7 @@ export default function KelolaPage() {
             <button
               type="button"
               className="btn btn-outline btn-sm"
-              onClick={loadAll}
+              onClick={triggerReload}
               disabled={loading}
             >
               <RefreshCw size={15} /> Muat Ulang
@@ -373,7 +430,7 @@ export default function KelolaPage() {
         {loading ? (
           <LoadingState text="Memuat data dashboard pengurus..." />
         ) : error ? (
-          <ErrorState message={error} onRetry={loadAll} />
+          <ErrorState message={error} onRetry={triggerReload} />
         ) : activeTab === "berita" ? (
           <div style={{ display: "grid", gap: "1.75rem" }}>
             {showForm && (
@@ -497,28 +554,32 @@ export default function KelolaPage() {
                   <div className="form-group">
                     <label htmlFor="gambar_sampul">
                       Gambar Sampul{" "}
-                      {editingItem ? "(kosongkan jika tidak diganti)" : "(opsional)"}
+                      {editingItem
+                        ? "(kosongkan jika tidak diganti, maks. 4 MB)"
+                        : "(opsional, maks. 4 MB)"}
                     </label>
                     <input
                       ref={fileInputRef}
                       id="gambar_sampul"
                       type="file"
                       accept="image/*"
-                      className="form-control"
-                      onChange={(e) =>
-                        setSelectedFile(e.target.files?.[0] || null)
-                      }
+                      className={`form-control ${
+                        fieldErrors.gambar_sampul ? "is-invalid" : ""
+                      }`}
+                      onChange={handleFileChange}
                     />
-                    {editingItem?.gambar_sampul && !selectedFile && (
+                    {(previewUrl || editingItem?.gambar_sampul) && (
                       <div style={{ marginTop: "0.6rem" }}>
                         <small style={{ color: "var(--text-muted)" }}>
-                          Gambar saat ini:
+                          {previewUrl
+                            ? "Pratinjau gambar yang akan diunggah:"
+                            : "Gambar saat ini:"}
                         </small>
                         <img
-                          src={editingItem.gambar_sampul}
-                          alt={editingItem.judul}
+                          src={previewUrl || editingItem.gambar_sampul}
+                          alt={form.judul || "Pratinjau sampul"}
                           style={{
-                            maxHeight: "120px",
+                            maxHeight: "140px",
                             borderRadius: "8px",
                             marginTop: "0.35rem",
                             border: "1px solid var(--border)",
@@ -568,6 +629,7 @@ export default function KelolaPage() {
                 <table className="data-table">
                   <thead>
                     <tr>
+                      <th style={{ width: "86px" }}>Sampul</th>
                       <th>Judul &amp; Ringkasan</th>
                       <th>Status</th>
                       <th>Tanggal Terbit</th>
@@ -577,6 +639,19 @@ export default function KelolaPage() {
                   <tbody>
                     {beritaList.map((item) => (
                       <tr key={item.id}>
+                        <td>
+                          {item.gambar_sampul ? (
+                            <img
+                              src={item.gambar_sampul}
+                              alt={item.judul}
+                              className="table-thumb"
+                            />
+                          ) : (
+                            <div className="table-thumb-empty" aria-hidden="true">
+                              <ImageIcon size={18} />
+                            </div>
+                          )}
+                        </td>
                         <td>
                           <strong>{item.judul}</strong>
                           <div

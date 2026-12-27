@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   apiFetch,
   clearAuthTokens,
@@ -6,11 +6,12 @@ import {
   getStoredUsername,
   saveAuthTokens,
 } from "../lib/api";
-
-const AuthContext = createContext(null);
+import { AuthContext } from "./useAuth";
 
 export function AuthProvider({ children }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(() => Boolean(getAccessToken()));
+  const [isAuthenticated, setIsAuthenticated] = useState(() =>
+    Boolean(getAccessToken())
+  );
   const [username, setUsername] = useState(() => getStoredUsername());
   const [sessionMessage, setSessionMessage] = useState("");
 
@@ -60,10 +61,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error("useAuth harus digunakan di dalam AuthProvider.");
-  return ctx;
 }

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
-import { Clock, Mail, MapPin, Phone, Send } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Clock, ExternalLink, Mail, MapPin, Phone, Send } from "lucide-react";
 import { apiFetch } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { ErrorState, LoadingState } from "../components/StatusBox";
@@ -11,10 +11,18 @@ const INITIAL_FORM = {
   pesan: "",
 };
 
+const MAPS_EMBED_URL =
+  "https://maps.google.com/maps?q=SDIT+Muhammadiyah+Al+Kautsar+Gumpang+Kartasura&t=&z=16&ie=UTF8&iwloc=&output=embed";
+const MAPS_LINK_URL =
+  "https://www.google.com/maps/search/?api=1&query=SDIT+Muhammadiyah+Al+Kautsar+Gumpang+Kartasura";
+
 export default function KontakPage() {
-  const [profil, setProfil] = useState(null);
-  const [loadingProfil, setLoadingProfil] = useState(true);
-  const [profilError, setProfilError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
+  const [profilState, setProfilState] = useState({
+    loading: true,
+    error: "",
+    profil: null,
+  });
 
   const [form, setForm] = useState(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState({});
@@ -24,25 +32,33 @@ export default function KontakPage() {
 
   usePageMeta(
     "Kontak",
-    "Alamat, jam layanan, kontak resmi, dan formulir pesan SD Muhammadiyah Al Kautsar PK Kartasura."
+    "Alamat, peta lokasi, jam layanan, kontak resmi, dan formulir pesan SDIT Muhammadiyah Al-Kautsar Kartasura."
   );
 
-  const loadProfil = useCallback(async () => {
-    setLoadingProfil(true);
-    setProfilError("");
-    try {
-      const data = await apiFetch("/api/profil/");
-      setProfil(data);
-    } catch (err) {
-      setProfilError(err.message);
-    } finally {
-      setLoadingProfil(false);
-    }
-  }, []);
-
   useEffect(() => {
-    loadProfil();
-  }, [loadProfil]);
+    let active = true;
+    apiFetch("/api/profil/")
+      .then((data) => {
+        if (!active) return;
+        setProfilState({ loading: false, error: "", profil: data });
+      })
+      .catch((err) => {
+        if (!active) return;
+        setProfilState((prev) => ({
+          ...prev,
+          loading: false,
+          error: err.message,
+        }));
+      });
+    return () => {
+      active = false;
+    };
+  }, [reloadKey]);
+
+  function handleRetryProfil() {
+    setProfilState((prev) => ({ ...prev, loading: true, error: "" }));
+    setReloadKey((k) => k + 1);
+  }
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -52,36 +68,13 @@ export default function KontakPage() {
     }
   }
 
-  function validateClient() {
-    const errs = {};
-    if (form.nama.trim().length < 2) {
-      errs.nama = "Nama minimal 2 karakter.";
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      errs.email = "Masukkan alamat email yang valid.";
-    }
-    if (form.subjek.trim().length < 3) {
-      errs.subjek = "Subjek minimal 3 karakter.";
-    }
-    if (form.pesan.trim().length < 20) {
-      errs.pesan = "Isi pesan minimal 20 karakter.";
-    }
-    return errs;
-  }
-
   async function handleSubmit(e) {
     e.preventDefault();
     setSubmitError("");
     setSubmitSuccess("");
-
-    const clientErrs = validateClient();
-    if (Object.keys(clientErrs).length > 0) {
-      setFieldErrors(clientErrs);
-      return;
-    }
-
-    setSubmitting(true);
     setFieldErrors({});
+    setSubmitting(true);
+
     try {
       await apiFetch("/api/pesan/", {
         method: "POST",
@@ -103,7 +96,9 @@ export default function KontakPage() {
           mapped[key] = Array.isArray(val) ? val.join(" ") : String(val);
         }
         setFieldErrors(mapped);
-        setSubmitError("Periksa kembali isian formulir yang ditandai merah.");
+        setSubmitError(
+          "Validasi gagal. Periksa kembali isian formulir yang ditandai merah."
+        );
       } else if (err.status === 429) {
         setSubmitError(
           "Batas pengiriman pesan (5 pesan per jam) tercapai. Silakan coba lagi beberapa saat lagi."
@@ -116,87 +111,162 @@ export default function KontakPage() {
     }
   }
 
+  const { loading: loadingProfil, error: profilError, profil } = profilState;
+
   return (
     <>
       <section className="page-hero">
         <div className="container">
           <h1>Kontak &amp; Layanan Informasi</h1>
           <p>
-            Hubungi kami untuk pertanyaan seputar informasi sekolah, program
-            khusus, atau kirimkan pesan melalui formulir di bawah ini.
+            Hubungi sekretariat sekolah untuk pertanyaan seputar program
+            pendidikan, PPDB, atau kirimkan pesan melalui formulir di bawah ini.
           </p>
         </div>
       </section>
 
       <div className="container section">
         <div className="card-grid-2" style={{ alignItems: "start" }}>
-          <section className="panel">
-            <h2>Informasi Resmi</h2>
-            {loadingProfil ? (
-              <LoadingState text="Memuat kontak sekolah..." />
-            ) : profilError ? (
-              <ErrorState message={profilError} onRetry={loadProfil} />
-            ) : (
-              <div style={{ display: "grid", gap: "1rem", marginTop: "1rem" }}>
-                <div style={{ display: "flex", gap: "0.75rem" }}>
-                  <MapPin
-                    size={20}
-                    style={{ color: "var(--primary)", flexShrink: 0, marginTop: 3 }}
-                  />
-                  <div>
-                    <strong>Alamat</strong>
-                    <p style={{ margin: "0.2rem 0 0", color: "var(--text-muted)" }}>
-                      {profil?.alamat || "Belum tersedia"}
-                    </p>
+          <div style={{ display: "grid", gap: "1.5rem" }}>
+            <section className="panel">
+              <h2>Informasi Resmi</h2>
+              {loadingProfil ? (
+                <LoadingState text="Memuat kontak sekolah..." />
+              ) : profilError ? (
+                <ErrorState
+                  message={profilError}
+                  onRetry={handleRetryProfil}
+                />
+              ) : (
+                <div style={{ display: "grid", gap: "1rem", marginTop: "1rem" }}>
+                  <div style={{ display: "flex", gap: "0.75rem" }}>
+                    <MapPin
+                      size={20}
+                      style={{
+                        color: "var(--primary)",
+                        flexShrink: 0,
+                        marginTop: 3,
+                      }}
+                    />
+                    <div>
+                      <strong>Alamat</strong>
+                      <p
+                        style={{
+                          margin: "0.2rem 0 0",
+                          color: "var(--text-muted)",
+                        }}
+                      >
+                        {profil?.alamat || "Belum tersedia"}
+                      </p>
+                    </div>
                   </div>
-                </div>
 
-                <div style={{ display: "flex", gap: "0.75rem" }}>
-                  <Phone
-                    size={20}
-                    style={{ color: "var(--primary)", flexShrink: 0, marginTop: 3 }}
-                  />
-                  <div>
-                    <strong>Telepon</strong>
-                    <p style={{ margin: "0.2rem 0 0", color: "var(--text-muted)" }}>
-                      {profil?.telepon || "Belum tersedia"}
-                    </p>
+                  <div style={{ display: "flex", gap: "0.75rem" }}>
+                    <Phone
+                      size={20}
+                      style={{
+                        color: "var(--primary)",
+                        flexShrink: 0,
+                        marginTop: 3,
+                      }}
+                    />
+                    <div>
+                      <strong>Telepon Kantor</strong>
+                      <p
+                        style={{
+                          margin: "0.2rem 0 0",
+                          color: "var(--text-muted)",
+                        }}
+                      >
+                        {profil?.telepon || "Belum tersedia"}
+                      </p>
+                    </div>
                   </div>
-                </div>
 
-                <div style={{ display: "flex", gap: "0.75rem" }}>
-                  <Mail
-                    size={20}
-                    style={{ color: "var(--primary)", flexShrink: 0, marginTop: 3 }}
-                  />
-                  <div>
-                    <strong>Email</strong>
-                    <p style={{ margin: "0.2rem 0 0", color: "var(--text-muted)" }}>
-                      {profil?.email || "Belum tersedia"}
-                    </p>
+                  <div style={{ display: "flex", gap: "0.75rem" }}>
+                    <Mail
+                      size={20}
+                      style={{
+                        color: "var(--primary)",
+                        flexShrink: 0,
+                        marginTop: 3,
+                      }}
+                    />
+                    <div>
+                      <strong>Email Resmi</strong>
+                      <p
+                        style={{
+                          margin: "0.2rem 0 0",
+                          color: "var(--text-muted)",
+                        }}
+                      >
+                        {profil?.email || "Belum tersedia"}
+                      </p>
+                    </div>
                   </div>
-                </div>
 
-                <div style={{ display: "flex", gap: "0.75rem" }}>
-                  <Clock
-                    size={20}
-                    style={{ color: "var(--primary)", flexShrink: 0, marginTop: 3 }}
-                  />
-                  <div>
-                    <strong>Jam Layanan</strong>
-                    <p style={{ margin: "0.2rem 0 0", color: "var(--text-muted)" }}>
-                      {profil?.jam_layanan || "Belum tersedia"}
-                    </p>
+                  <div style={{ display: "flex", gap: "0.75rem" }}>
+                    <Clock
+                      size={20}
+                      style={{
+                        color: "var(--primary)",
+                        flexShrink: 0,
+                        marginTop: 3,
+                      }}
+                    />
+                    <div>
+                      <strong>Jam Layanan</strong>
+                      <p
+                        style={{
+                          margin: "0.2rem 0 0",
+                          color: "var(--text-muted)",
+                        }}
+                      >
+                        {profil?.jam_layanan || "Belum tersedia"}
+                      </p>
+                    </div>
                   </div>
                 </div>
+              )}
+            </section>
+
+            <section className="panel">
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: "0.75rem",
+                  marginBottom: "0.9rem",
+                  flexWrap: "wrap",
+                }}
+              >
+                <h2 style={{ marginBottom: 0 }}>Peta Lokasi</h2>
+                <a
+                  href={MAPS_LINK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline btn-sm"
+                >
+                  Buka Google Maps <ExternalLink size={14} />
+                </a>
               </div>
-            )}
-          </section>
+              <div className="map-embed-wrap">
+                <iframe
+                  title="Peta Lokasi SDIT Muhammadiyah Al-Kautsar Kartasura"
+                  src={MAPS_EMBED_URL}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+            </section>
+          </div>
 
           <section className="panel">
             <h2>Kirim Pesan</h2>
             <p style={{ color: "var(--text-muted)", marginBottom: "1.25rem" }}>
-              Pesan yang dikirim akan masuk ke dashboard pengurus sekolah.
+              Pesan yang dikirim akan tersimpan di sistem dan tampil di
+              dashboard pengurus sekolah.
             </p>
 
             {submitSuccess && (
@@ -217,7 +287,9 @@ export default function KontakPage() {
                   id="nama"
                   name="nama"
                   type="text"
-                  className={`form-control ${fieldErrors.nama ? "is-invalid" : ""}`}
+                  className={`form-control ${
+                    fieldErrors.nama ? "is-invalid" : ""
+                  }`}
                   value={form.nama}
                   onChange={handleChange}
                   placeholder="Contoh: Budi Santoso"
@@ -234,7 +306,9 @@ export default function KontakPage() {
                   id="email"
                   name="email"
                   type="email"
-                  className={`form-control ${fieldErrors.email ? "is-invalid" : ""}`}
+                  className={`form-control ${
+                    fieldErrors.email ? "is-invalid" : ""
+                  }`}
                   value={form.email}
                   onChange={handleChange}
                   placeholder="nama@email.com"
@@ -251,7 +325,9 @@ export default function KontakPage() {
                   id="subjek"
                   name="subjek"
                   type="text"
-                  className={`form-control ${fieldErrors.subjek ? "is-invalid" : ""}`}
+                  className={`form-control ${
+                    fieldErrors.subjek ? "is-invalid" : ""
+                  }`}
                   value={form.subjek}
                   onChange={handleChange}
                   placeholder="Contoh: Informasi Pendaftaran Siswa Baru"
@@ -268,7 +344,9 @@ export default function KontakPage() {
                   id="pesan"
                   name="pesan"
                   rows={5}
-                  className={`form-control ${fieldErrors.pesan ? "is-invalid" : ""}`}
+                  className={`form-control ${
+                    fieldErrors.pesan ? "is-invalid" : ""
+                  }`}
                   value={form.pesan}
                   onChange={handleChange}
                   placeholder="Tuliskan pertanyaan atau pesan kamu di sini..."

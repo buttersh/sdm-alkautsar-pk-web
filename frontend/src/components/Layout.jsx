@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { ExternalLink, Lock, Menu, X } from "lucide-react";
 import { apiFetch } from "../lib/api";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 
 const NAV_ITEMS = [
   { to: "/", label: "Beranda", end: true },
@@ -35,9 +35,9 @@ export default function Layout() {
     };
   }, []);
 
-  const namaSingkat = profil?.nama_singkat || "SD Muh Al Kautsar PK";
+  const namaSingkat = profil?.nama_singkat || "SDIT Muh Al-Kautsar";
   const namaLengkap =
-    profil?.nama || "SD Muhammadiyah Al Kautsar Program Khusus Kartasura";
+    profil?.nama || "SDIT Muhammadiyah Al-Kautsar Kartasura";
 
   return (
     <div className="site-shell">
@@ -124,7 +124,8 @@ export default function Layout() {
               </div>
             </div>
             <p className="footer-desc">
-              {profil?.alamat || "Kartasura, Kabupaten Sukoharjo, Jawa Tengah"}
+              {profil?.alamat ||
+                "Jl. Cendana II RT 03/RW 03, Desa Gumpang, Kec. Kartasura, Kab. Sukoharjo, Jawa Tengah 57169"}
             </p>
           </div>
 
@@ -175,9 +176,9 @@ export default function Layout() {
               >
                 Wikimedia Commons
               </a>
-              , lisensi CC BY-SA 4.0. Foto &amp; data bersumber dari arsip resmi
-              serta dokumentasi dengan izin pihak terkait (lihat README
-              repositori).
+              , lisensi CC BY-SA 4.0. Ilustrasi grafis sampul dibuat khusus
+              untuk portal tugas kuliah tanpa menampilkan foto wajah siswa;
+              sumber data tercantum di README repositori.
             </p>
           </div>
         </div>

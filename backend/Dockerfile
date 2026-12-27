@@ -16,10 +16,12 @@ RUN useradd --create-home --shell /bin/bash appuser
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 
+ENV UV_NO_SYNC=1
+
 COPY . .
 
 RUN mkdir -p /app/media /app/staticfiles /tmp/uv-cache \
-    && SECRET_KEY=build-only-placeholder DEBUG=False uv run --no-sync python manage.py collectstatic --noinput \
+    && SECRET_KEY=build-only-placeholder DEBUG=False uv run python manage.py collectstatic --noinput \
     && chown -R appuser:appuser /app /tmp/uv-cache
 
 USER appuser

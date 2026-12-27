@@ -110,6 +110,14 @@ class BeritaKelolaSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Judul berita minimal 5 karakter.")
         return bersih
 
+    def validate_gambar_sampul(self, value):
+        max_bytes = 4 * 1024 * 1024
+        if value and value.size > max_bytes:
+            raise serializers.ValidationError(
+                "Ukuran gambar sampul maksimal 4 MB agar aman diunggah ke server."
+            )
+        return value
+
 
 class AgendaSerializer(serializers.ModelSerializer):
     class Meta:

@@ -1,8 +1,10 @@
 # Frontend
 
-Aplikasi React + Vite untuk website SD Muhammadiyah Al Kautsar PK Kartasura.
+Aplikasi React + Vite + React Router untuk website **SDIT Muhammadiyah Al-Kautsar Kartasura**.
 
-## Menjalankan
+## Menjalankan Lokal
+
+Salin `.env.example` menjadi `.env` dan pastikan `VITE_API_URL` mengarah ke server backend Django (tanpa akhiran `/api`).
 
 ```powershell
 npm install
@@ -16,4 +18,4 @@ npm run lint
 npm run build
 ```
 
-Konfigurasi API berada di `src/lib/api.js`. Dokumen struktur organisasi berada di `public/struktur-organisasi-2026-2027.pdf` dan ditampilkan serta dapat diunduh dari halaman Profil.
+Konfigurasi API client dan autentikasi token berada di `src/lib/api.js`. Dokumen bagan struktur organisasi berada di `public/struktur-organisasi-2026-2027.pdf` dan ditampilkan serta dapat diunduh pada halaman `/profil`.

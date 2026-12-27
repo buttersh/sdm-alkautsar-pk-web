@@ -1,44 +1,70 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { apiFetch } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { ErrorState, LoadingState } from "../components/StatusBox";
+import NotFoundPage from "./NotFoundPage";
 
 export default function LayananDetailPage() {
   const { slug } = useParams();
-  const [item, setItem] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [notFound, setNotFound] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
+  const [state, setState] = useState({
+    key: "",
+    item: null,
+    error: "",
+    notFound: false,
+  });
+
+  const currentKey = `${slug}:${reloadKey}`;
+  const loading = state.key !== currentKey;
+  const item = loading ? null : state.item;
+  const notFound = !loading && state.notFound;
+  const error = !loading ? state.error : "";
 
   usePageMeta(
-    item?.nama || "Detail Layanan",
+    notFound
+      ? "404 — Layanan Tidak Ditemukan"
+      : item?.nama || "Detail Layanan",
     item?.ringkasan ||
-      "Informasi lengkap program dan layanan SD Muhammadiyah Al Kautsar PK Kartasura."
+      "Informasi lengkap program dan layanan SDIT Muhammadiyah Al-Kautsar Kartasura."
   );
 
-  const loadData = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    setNotFound(false);
-    try {
-      const res = await apiFetch(`/api/layanan/${slug}/`);
-      setItem(res);
-    } catch (err) {
-      if (err.status === 404) {
-        setNotFound(true);
-      } else {
-        setError(err.message);
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, [slug]);
-
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    let active = true;
+    apiFetch(`/api/layanan/${slug}/`)
+      .then((res) => {
+        if (!active) return;
+        setState({ key: currentKey, item: res, error: "", notFound: false });
+      })
+      .catch((err) => {
+        if (!active) return;
+        if (err.status === 404) {
+          setState({ key: currentKey, item: null, error: "", notFound: true });
+        } else {
+          setState({
+            key: currentKey,
+            item: null,
+            error: err.message,
+            notFound: false,
+          });
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [slug, currentKey]);
+
+  if (notFound) {
+    return (
+      <NotFoundPage
+        title="Layanan Tidak Ditemukan"
+        description="Program atau layanan dengan alamat tersebut tidak tersedia di website ini."
+        backTo="/layanan"
+        backLabel="Lihat Semua Layanan"
+      />
+    );
+  }
 
   return (
     <div className="container section">
@@ -50,16 +76,11 @@ export default function LayananDetailPage() {
 
       {loading ? (
         <LoadingState text="Memuat detail layanan..." />
-      ) : notFound ? (
-        <div className="panel">
-          <h1>Layanan Tidak Ditemukan</h1>
-          <p>Program atau layanan yang kamu cari tidak tersedia.</p>
-          <Link to="/layanan" className="btn btn-primary">
-            Lihat Semua Layanan
-          </Link>
-        </div>
       ) : error ? (
-        <ErrorState message={error} onRetry={loadData} />
+        <ErrorState
+          message={error}
+          onRetry={() => setReloadKey((k) => k + 1)}
+        />
       ) : (
         <article className="panel" style={{ maxWidth: "860px" }}>
           <h1>{item.nama}</h1>

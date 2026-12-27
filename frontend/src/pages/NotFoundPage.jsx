@@ -2,11 +2,13 @@ import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
 
-export default function NotFoundPage() {
-  usePageMeta(
-    "Halaman Tidak Ditemukan",
-    "Halaman yang kamu tuju tidak tersedia di website ini."
-  );
+export default function NotFoundPage({
+  title = "Halaman Tidak Ditemukan",
+  description = "Maaf, alamat yang kamu buka tidak tersedia atau sudah dipindahkan.",
+  backTo = "/",
+  backLabel = "Kembali ke Beranda",
+}) {
+  usePageMeta(`404 — ${title}`, description);
 
   return (
     <div className="container section">
@@ -25,12 +27,12 @@ export default function NotFoundPage() {
         >
           404
         </p>
-        <h1>Halaman Tidak Ditemukan</h1>
+        <h1>{title}</h1>
         <p style={{ color: "var(--text-muted)", marginBottom: "1.5rem" }}>
-          Maaf, alamat yang kamu buka tidak tersedia atau sudah dipindahkan.
+          {description}
         </p>
-        <Link to="/" className="btn btn-primary">
-          <ArrowLeft size={16} /> Kembali ke Beranda
+        <Link to={backTo} className="btn btn-primary">
+          <ArrowLeft size={16} /> {backLabel}
         </Link>
       </div>
     </div>

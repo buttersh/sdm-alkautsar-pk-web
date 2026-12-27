@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, MapPin } from "lucide-react";
 import { apiFetch, formatTanggal } from "../lib/api";
@@ -6,50 +6,65 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { ErrorState, LoadingState } from "../components/StatusBox";
 
 export default function BerandaPage() {
-  const [data, setData] = useState({
-    profil: null,
-    layanan: [],
-    berita: [],
-    agenda: [],
+  const [reloadKey, setReloadKey] = useState(0);
+  const [state, setState] = useState({
+    loading: true,
+    error: "",
+    data: {
+      profil: null,
+      layanan: [],
+      berita: [],
+      agenda: [],
+    },
   });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
 
   usePageMeta(
     "Beranda",
-    "Informasi profil, program khusus, berita terbaru, dan agenda kegiatan SD Muhammadiyah Al Kautsar PK Kartasura."
+    "Informasi profil, program unggulan, berita terbaru, dan agenda kegiatan SDIT Muhammadiyah Al-Kautsar Kartasura."
   );
 
-  const loadData = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const [profil, layanan, beritaRes, agenda] = await Promise.all([
-        apiFetch("/api/profil/"),
-        apiFetch("/api/layanan/"),
-        apiFetch("/api/berita/"),
-        apiFetch("/api/agenda/?waktu=akan-datang"),
-      ]);
-      setData({
-        profil,
-        layanan: Array.isArray(layanan) ? layanan.slice(0, 3) : [],
-        berita: Array.isArray(beritaRes?.results)
-          ? beritaRes.results.slice(0, 3)
-          : [],
-        agenda: Array.isArray(agenda) ? agenda.slice(0, 3) : [],
-      });
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    let active = true;
+    Promise.all([
+      apiFetch("/api/profil/"),
+      apiFetch("/api/layanan/"),
+      apiFetch("/api/berita/"),
+      apiFetch("/api/agenda/?waktu=akan-datang"),
+    ])
+      .then(([profil, layanan, beritaRes, agenda]) => {
+        if (!active) return;
+        setState({
+          loading: false,
+          error: "",
+          data: {
+            profil,
+            layanan: Array.isArray(layanan) ? layanan.slice(0, 3) : [],
+            berita: Array.isArray(beritaRes?.results)
+              ? beritaRes.results.slice(0, 3)
+              : [],
+            agenda: Array.isArray(agenda) ? agenda.slice(0, 3) : [],
+          },
+        });
+      })
+      .catch((err) => {
+        if (!active) return;
+        setState((prev) => ({
+          ...prev,
+          loading: false,
+          error: err.message,
+        }));
+      });
+    return () => {
+      active = false;
+    };
+  }, [reloadKey]);
 
-  if (loading) {
+  function handleRetry() {
+    setState((prev) => ({ ...prev, loading: true, error: "" }));
+    setReloadKey((k) => k + 1);
+  }
+
+  if (state.loading) {
     return (
       <div className="container section">
         <LoadingState text="Memuat halaman beranda..." />
@@ -57,15 +72,15 @@ export default function BerandaPage() {
     );
   }
 
-  if (error) {
+  if (state.error) {
     return (
       <div className="container section">
-        <ErrorState message={error} onRetry={loadData} />
+        <ErrorState message={state.error} onRetry={handleRetry} />
       </div>
     );
   }
 
-  const { profil, layanan, berita, agenda } = data;
+  const { profil, layanan, berita, agenda } = state.data;
   const angkaPenting = profil?.angka_penting || [];
 
   return (
@@ -102,7 +117,7 @@ export default function BerandaPage() {
                   width="76"
                   height="76"
                 />
-                <span>Foto utama sekolah belum diunggah</span>
+                <span>Gambar utama sekolah belum tersedia</span>
               </div>
             )}
           </div>
@@ -127,7 +142,7 @@ export default function BerandaPage() {
           <div className="section-head">
             <div>
               <h2>Program &amp; Layanan Unggulan</h2>
-              <p>Layanan pendidikan dan pembinaan bagi peserta didik.</p>
+              <p>Layanan pendidikan, pembinaan keislaman, dan pengembangan bakat siswa.</p>
             </div>
             <Link to="/layanan" className="btn btn-outline btn-sm">
               Semua Layanan <ArrowRight size={14} />
@@ -144,7 +159,7 @@ export default function BerandaPage() {
                     {item.gambar ? (
                       <img src={item.gambar} alt={item.nama} />
                     ) : (
-                      <div className="card-img-fallback">Program Khusus</div>
+                      <div className="card-img-fallback">Program Unggulan</div>
                     )}
                   </div>
                   <div className="card-body">
@@ -171,7 +186,7 @@ export default function BerandaPage() {
           <div className="section-head">
             <div>
               <h2>Berita Terbaru</h2>
-              <p>Kabar kegiatan dan informasi resmi sekolah.</p>
+              <p>Kabar kegiatan, prestasi, dan informasi resmi sekolah.</p>
             </div>
             <Link to="/berita" className="btn btn-outline btn-sm">
               Semua Berita <ArrowRight size={14} />

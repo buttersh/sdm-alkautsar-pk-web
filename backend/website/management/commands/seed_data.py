@@ -44,7 +44,11 @@ class Command(BaseCommand):
             return
         field = getattr(instance, field_name)
         if field and field.name:
-            return
+            try:
+                if field.storage.exists(field.name):
+                    return
+            except Exception:
+                return
         with img_path.open("rb") as f:
             field.save(img_path.name, File(f), save=True)
 

@@ -1,9 +1,8 @@
-node_modules
-dist
-.env
-.env.localnode_modules/
+node_modules/
 dist/
 .next/
+.vite/
 .git/
 .env
-.env.local
+.env.*
+!.env.example

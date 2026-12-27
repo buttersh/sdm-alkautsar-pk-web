@@ -798,12 +798,247 @@ img {
   text-decoration: underline;
 }
 
+/* Identity Strip, Pengurus Cards, Rombel & Map */
+.identity-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.identity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow);
+  color: var(--primary);
+}
+
+.identity-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.identity-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.identity-item strong {
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+.school-stats-detail {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.school-stat-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+}
+
+.school-stat-pill strong {
+  font-family: "Outfit", sans-serif;
+  font-size: 1.15rem;
+  color: var(--primary-dark);
+}
+
+.school-stat-pill small {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.pengurus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+}
+
+.pengurus-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pengurus-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.pengurus-avatar-wrap {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid #ecc989;
+}
+
+.pengurus-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pengurus-initials {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #c95b1e, #8f3c10);
+  color: #fffdf8;
+  font-family: "Outfit", sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.pengurus-info h3 {
+  font-size: 1rem;
+  margin: 0 0 0.25rem;
+}
+
+.pengurus-role {
+  margin: 0 0 0.45rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.rombel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.rombel-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.88rem;
+}
+
+.karyawan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.karyawan-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.15rem;
+}
+
+.karyawan-box h3 {
+  font-size: 0.98rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary-dark);
+}
+
+.karyawan-box ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.karyawan-box li {
+  margin-bottom: 0.2rem;
+}
+
+.related-section {
+  margin-top: 3rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.map-embed-wrap {
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.map-embed-wrap iframe {
+  width: 100%;
+  height: 290px;
+  border: 0;
+  display: block;
+}
+
+.page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.table-thumb {
+  width: 68px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.table-thumb-empty {
+  width: 68px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px dashed var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
 /* Responsive Breakpoints (Tablet & HP) */
 @media (max-width: 900px) {
   .hero-grid,
   .card-grid,
-  .footer-grid {
+  .footer-grid,
+  .pengurus-grid,
+  .karyawan-grid,
+  .school-stats-detail {
     grid-template-columns: 1fr;
+  }
+
+  .identity-strip,
+  .rombel-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .stats-grid {
@@ -812,6 +1047,13 @@ img {
   }
 
   .card-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .identity-strip,
+  .rombel-grid {
     grid-template-columns: 1fr;
   }
 }

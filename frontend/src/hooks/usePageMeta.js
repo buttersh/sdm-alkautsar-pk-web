@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const DEFAULT_SUFFIX = "SD Muhammadiyah Al Kautsar PK Kartasura";
+const DEFAULT_SUFFIX = "SDIT Muhammadiyah Al-Kautsar Kartasura";
 
 export function usePageMeta(title, description) {
   useEffect(() => {
