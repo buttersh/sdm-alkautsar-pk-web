@@ -865,6 +865,118 @@ img {
   color: var(--text-muted);
 }
 
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.94rem;
+}
+
+.check-list svg {
+  color: var(--primary);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.schedule-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.schedule-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1.05rem;
+}
+
+.schedule-card h3 {
+  font-size: 0.96rem;
+  margin-bottom: 0.4rem;
+  color: var(--primary-dark);
+}
+
+.schedule-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.facility-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.55rem 1.25rem;
+}
+
+.facility-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.facility-list svg {
+  color: var(--primary);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.facility-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+}
+
+.facility-card {
+  margin: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.facility-card figcaption {
+  padding: 0.85rem 1rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.facility-card figcaption strong {
+  font-size: 0.93rem;
+  color: var(--text);
+}
+
+.facility-card figcaption span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.social-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.4rem;
+}
+
 .pengurus-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1032,7 +1144,9 @@ img {
   .footer-grid,
   .pengurus-grid,
   .karyawan-grid,
-  .school-stats-detail {
+  .school-stats-detail,
+  .facility-list,
+  .facility-gallery {
     grid-template-columns: 1fr;
   }
 

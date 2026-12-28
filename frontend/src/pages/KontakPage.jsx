@@ -215,7 +215,7 @@ export default function KontakPage() {
                       }}
                     />
                     <div>
-                      <strong>Jam Layanan</strong>
+                      <strong>Jam Layanan &amp; PSB</strong>
                       <p
                         style={{
                           margin: "0.2rem 0 0",
@@ -224,7 +224,28 @@ export default function KontakPage() {
                       >
                         {profil?.jam_layanan || "Belum tersedia"}
                       </p>
+                      <p
+                        style={{
+                          margin: "0.25rem 0 0",
+                          fontSize: "0.86rem",
+                          color: "var(--text-muted)",
+                        }}
+                      >
+                        Pelayanan Pendaftaran Siswa Baru (PSB): Pukul
+                        08.00–11.00 WIB (Kuota Reguler 112 siswa · ICP 40
+                        siswa).
+                      </p>
                     </div>
+                  </div>
+
+                  <div className="social-chips">
+                    <span className="badge badge-draf">
+                      IG: @jayaalkautsarku
+                    </span>
+                    <span className="badge badge-draf">FB: Alkautsar Jaya</span>
+                    <span className="badge badge-draf">
+                      YouTube: AL KAUTSAR JAYA
+                    </span>
                   </div>
                 </div>
               )}

@@ -176,9 +176,10 @@ export default function Layout() {
               >
                 Wikimedia Commons
               </a>
-              , lisensi CC BY-SA 4.0. Ilustrasi grafis sampul dibuat khusus
-              untuk portal tugas kuliah tanpa menampilkan foto wajah siswa;
-              sumber data tercantum di README repositori.
+              , lisensi CC BY-SA 4.0. Foto gedung &amp; fasilitas sekolah
+              didokumentasikan langsung di lokasi tanpa menampilkan wajah siswa;
+              ilustrasi sampul berita dibuat khusus untuk portal tugas kuliah
+              (sumber lengkap di README repositori).
             </p>
           </div>
         </div>

@@ -1,10 +1,106 @@
 import { useEffect, useState } from "react";
-import { Award, Building2, CalendarCheck, Download, FileText, Users } from "lucide-react";
+import {
+  Award,
+  Building2,
+  CalendarCheck,
+  CheckCircle2,
+  Clock,
+  Download,
+  FileText,
+  Users,
+} from "lucide-react";
 import { apiFetch } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { ErrorState, LoadingState } from "../components/StatusBox";
 
-// Ringkasan Dewan Guru (24 Wali Kelas) & Karyawan dari Dokumen Struktur Organisasi TA 2026/2027
+// Target Pembelajaran, Jadwal, dan Fasilitas dari Brosur Resmi SDIT Muhammadiyah Al-Kautsar
+const TARGET_PEMBELAJARAN = [
+  "Memberikan dasar akidah sesuai Al-Qur'an dan Sunnah (Al-Hadits).",
+  "Kemampuan menjalankan shalat, berdzikir, dan berdoa dengan baik dan benar.",
+  "Terampil membaca, menulis, dan berhitung.",
+  "Peduli dan berperilaku mulia terhadap sesama.",
+  "Berprestasi berdasarkan IMTAK dan IPTEK.",
+  "Membentuk pribadi yang cerdas, kuat, dan sehat.",
+];
+
+const FASILITAS_SEKOLAH = [
+  "Gedung milik sendiri",
+  "Kampus representatif dan kondusif",
+  "Masjid yang luas sebagai sarana ibadah siswa di sekolah",
+  "Ruang belajar memadai dilengkapi AC, TV LED, dan CCTV",
+  "Sound Terpadu di setiap kelas",
+  "Kelas kecil diampu oleh guru utama dan guru pendamping",
+  "Dekat dengan sarana olahraga",
+  "Perpustakaan yang dikelola oleh tenaga profesional",
+  "Pelayanan Alkamart, Kantin Sehat, dan UKS",
+  "Program transaksi Alka Pay dan layanan Alka Trans",
+  "Laboratorium Bahasa & Komputer yang representatif",
+];
+
+const GALERI_GEDUNG = [
+  {
+    src: "/fasilitas/gedung-utama.jpg",
+    judul: "Gedung Utama Sekolah",
+    ket: "Tampak depan gedung bertingkat milik sendiri di Jl. Cendana II Gumpang, Kartasura.",
+  },
+  {
+    src: "/fasilitas/papan-nama-sekolah.jpg",
+    judul: "Fasad & Papan Nama Sekolah",
+    ket: "Identitas utama SDIT Muhammadiyah Al-Kautsar — The School of Champion.",
+  },
+  {
+    src: "/fasilitas/kelas-icp-utama.jpg",
+    judul: "Ruang Kelas International Class Program (ICP)",
+    ket: "Ruang belajar ICP ber-AC dilengkapi meja ergonomis dan loker individu siswa.",
+  },
+  {
+    src: "/fasilitas/kelas-icp-english-zone.jpg",
+    judul: "Kelas ICP — Area English Zone",
+    ket: "Lingkungan pembiasaan bahasa Inggris dengan pendingin udara ganda.",
+  },
+  {
+    src: "/fasilitas/kelas-reguler-depan.jpg",
+    judul: "Ruang Kelas Reguler (Tampak Depan)",
+    ket: "Dilengkapi TV LED, AC, papan tulis lebar, dan sound terpadu di setiap kelas.",
+  },
+  {
+    src: "/fasilitas/kelas-reguler-ruang.jpg",
+    judul: "Ruang Kelas Reguler (Area Belajar)",
+    ket: "Ruang kelas luas, terang, dan nyaman dengan meja-kursi siswa modern.",
+  },
+  {
+    src: "/fasilitas/lab-bahasa-komputer-1.jpg",
+    judul: "Laboratorium Bahasa & Komputer",
+    ket: "Deretan unit komputer lengkap dengan perangkat headphone audio dan proyektor.",
+  },
+  {
+    src: "/fasilitas/lab-bahasa-komputer-2.jpg",
+    judul: "Ruang Multimedia Interaktif",
+    ket: "Dilengkapi layar pintar (interactive flat panel) dan perangkat multimedia pembelajaran.",
+  },
+  {
+    src: "/fasilitas/koridor-gedung-icp.jpg",
+    judul: "Koridor Gedung Kelas ICP",
+    ket: "Selasar bersih dan lapang yang menghubungkan ruang kelas 1–2 ICP (Ibnu Sina).",
+  },
+  {
+    src: "/fasilitas/kelas-2-icp-ibnu-khaldun.jpg",
+    judul: "Ruang Kelas 2 ICP B — Ibnu Khaldun",
+    ket: "Dilengkapi kamera CCTV, speaker kelas, rak sepatu rapi, dan media doa harian.",
+  },
+  {
+    src: "/fasilitas/koridor-kelas-zubair-5a.jpg",
+    judul: "Koridor Kelas Atas — Zubair 5A",
+    ket: "Akses kelas bertingkat yang bersih dengan pencahayaan alami maksimal.",
+  },
+  {
+    src: "/fasilitas/kelas-zaid-bin-tsabit-5d.jpg",
+    judul: "Ruang Kelas Zaid bin Tsabit 5D",
+    ket: "Penamaan kelas bernuansa teladan sahabat Nabi, dilengkapi AC dan jendela lebar.",
+  },
+];
+
+// Ringkasan Dewan Guru (24 Wali Kelas Reguler) & Karyawan dari Dokumen Struktur Organisasi TA 2026/2027
 const WALI_KELAS_2627 = [
   { kelas: "1A", nama: "Galih Desta P, S.Pd" },
   { kelas: "1B", nama: "Atok Syaifudin, S.Pd" },
@@ -66,7 +162,7 @@ export default function ProfilPage() {
 
   usePageMeta(
     "Profil Sekolah",
-    "Tentang, sejarah, visi, misi, struktur organisasi 2026/2027, dan jajaran pimpinan SDIT Muhammadiyah Al-Kautsar Kartasura."
+    "Tentang, sejarah, visi, misi, fasilitas gedung, struktur organisasi 2026/2027, dan jajaran pimpinan SDIT Muhammadiyah Al-Kautsar Kartasura."
   );
 
   useEffect(() => {
@@ -107,8 +203,9 @@ export default function ProfilPage() {
         <div className="container">
           <h1>Profil Sekolah</h1>
           <p>
-            Mengenal lebih dekat identitas, sejarah, visi, misi, serta jajaran
-            pimpinan {profil?.nama || "SDIT Muhammadiyah Al-Kautsar Kartasura"}.
+            Mengenal lebih dekat identitas, sejarah, visi, misi, fasilitas
+            gedung, serta jajaran pimpinan{" "}
+            {profil?.nama || "SDIT Muhammadiyah Al-Kautsar Kartasura"}.
           </p>
         </div>
       </section>
@@ -156,14 +253,20 @@ export default function ProfilPage() {
               <p className="prose">{profil?.tentang}</p>
               <div className="school-stats-detail">
                 <div className="school-stat-pill">
-                  <span className="identity-label">Peserta Didik (TA 2026/2027)</span>
+                  <span className="identity-label">
+                    Peserta Didik (TA 2026/2027)
+                  </span>
                   <strong>751 Siswa</strong>
                   <small>Reguler 683 · ICP 68</small>
                 </div>
                 <div className="school-stat-pill">
-                  <span className="identity-label">Pembagian Kelas (28 Rombel)</span>
+                  <span className="identity-label">
+                    Pembagian Kelas (28 Rombel)
+                  </span>
                   <strong>24 Reguler + 4 ICP</strong>
-                  <small>Reguler 4×6 kelas · ICP: Kls 1 (1), Kls 2 (2), Kls 3 (1)</small>
+                  <small>
+                    Reguler 4×6 kelas · ICP: Kls 1 (1), Kls 2 (2), Kls 3 (1)
+                  </small>
                 </div>
                 <div className="school-stat-pill">
                   <span className="identity-label">Pendidik &amp; Tendik</span>
@@ -180,8 +283,22 @@ export default function ProfilPage() {
 
             <div className="card-grid-2">
               <section className="panel">
-                <h2>Visi</h2>
+                <h2>Visi &amp; Tujuan</h2>
                 <p className="prose">{profil?.visi}</p>
+                <hr
+                  style={{
+                    border: 0,
+                    borderTop: "1px solid var(--border)",
+                    margin: "1.15rem 0",
+                  }}
+                />
+                <h3 style={{ fontSize: "1.02rem", marginBottom: "0.35rem" }}>
+                  Tujuan Sekolah
+                </h3>
+                <p style={{ margin: 0, color: "var(--text-muted)" }}>
+                  Menyiapkan generasi masa depan yang jujur, berakhlak mulia,
+                  dan profesional.
+                </p>
               </section>
 
               <section className="panel">
@@ -197,6 +314,109 @@ export default function ProfilPage() {
                 )}
               </section>
             </div>
+
+            <div className="card-grid-2">
+              <section className="panel">
+                <h2>Target Pembelajaran</h2>
+                <ul className="check-list">
+                  {TARGET_PEMBELAJARAN.map((item) => (
+                    <li key={item}>
+                      <CheckCircle2 size={17} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="panel">
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.5rem",
+                    marginBottom: "0.85rem",
+                  }}
+                >
+                  <Clock size={20} style={{ color: "var(--primary)" }} />
+                  <h2 style={{ marginBottom: 0 }}>
+                    Waktu Pembelajaran (Full Day School)
+                  </h2>
+                </div>
+                <div className="schedule-grid">
+                  <div className="schedule-card">
+                    <h3>Kelas 1, 2, dan 3</h3>
+                    <ul>
+                      <li>
+                        <strong>Senin–Kamis:</strong> 07.00–14.00 WIB
+                      </li>
+                      <li>
+                        <strong>Jumat–Sabtu:</strong> 07.00–11.00 WIB
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="schedule-card">
+                    <h3>Kelas 4, 5, dan 6</h3>
+                    <ul>
+                      <li>
+                        <strong>Senin–Kamis:</strong> 07.00–Bakda Ashar (15.30
+                        WIB)
+                      </li>
+                      <li>
+                        <strong>Jumat:</strong> 07.00–Bakda Shalat Jumat
+                      </li>
+                      <li>
+                        <strong>Sabtu:</strong> 07.00–Bakda Shalat Dhuhur
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <p
+                  style={{
+                    margin: "0.9rem 0 0",
+                    fontSize: "0.86rem",
+                    color: "var(--text-muted)",
+                  }}
+                >
+                  Pelayanan Pendaftaran Siswa Baru (PSB): Pukul 08.00–11.00 WIB.
+                </p>
+              </section>
+            </div>
+
+            <section className="panel">
+              <div className="section-head" style={{ marginBottom: "1.25rem" }}>
+                <div>
+                  <h2>Gedung &amp; Fasilitas Sekolah</h2>
+                  <p>
+                    11 fasilitas utama sesuai brosur resmi beserta dokumentasi
+                    langsung gedung, ruang kelas Reguler &amp; ICP, dan
+                    laboratorium sekolah.
+                  </p>
+                </div>
+              </div>
+
+              <ul className="facility-list">
+                {FASILITAS_SEKOLAH.map((fas) => (
+                  <li key={fas}>
+                    <CheckCircle2 size={16} />
+                    <span>{fas}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="facility-gallery">
+                {GALERI_GEDUNG.map((foto) => (
+                  <figure key={foto.src} className="facility-card">
+                    <div className="card-img-wrap">
+                      <img src={foto.src} alt={foto.judul} loading="lazy" />
+                    </div>
+                    <figcaption>
+                      <strong>{foto.judul}</strong>
+                      <span>{foto.ket}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
 
             <section>
               <div className="section-head">
@@ -263,7 +483,9 @@ export default function ProfilPage() {
               <div className="rombel-grid">
                 {WALI_KELAS_2627.map((item) => (
                   <div key={item.kelas} className="rombel-item">
-                    <span className="badge badge-terbit">Kelas {item.kelas}</span>
+                    <span className="badge badge-terbit">
+                      Kelas {item.kelas}
+                    </span>
                     <span>{item.nama}</span>
                   </div>
                 ))}
