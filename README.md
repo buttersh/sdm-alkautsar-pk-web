@@ -1,8 +1,8 @@
-# Website SDIT Muhammadiyah Al-Kautsar Kartasura
+# Website SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura
 
-Website profil, layanan program pendidikan, berita, agenda, dan dashboard pengelolaan konten untuk **SDIT Muhammadiyah Al-Kautsar Kartasura** — dibangun dengan arsitektur terpisah menggunakan **Django 6 + Django REST Framework** (Backend) dan **Vite + React + React Router** (Frontend).
+Website profil, layanan program pendidikan, berita, agenda, dan dashboard pengelolaan konten untuk **SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura** — dibangun dengan arsitektur terpisah menggunakan **Django 6 + Django REST Framework** (Backend) dan **Vite + React + React Router** (Frontend).
 
-> **Catatan Tugas Kuliah:** Website ini dibuat untuk **Tugas 2 Mata Kuliah Pemrograman Web berbasis Framework (TIF1336)** dan **bukan website resmi** SDIT Muhammadiyah Al-Kautsar Kartasura.
+> **Catatan Tugas Kuliah:** Website ini dibuat untuk **Tugas 2 Mata Kuliah Pemrograman Web berbasis Framework (TIF1336)** dan **bukan website resmi** SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura.
 
 ---
 
@@ -18,7 +18,7 @@ Website profil, layanan program pendidikan, berita, agenda, dan dashboard pengel
 
 ## Objek AUM & Sumber Data Riil
 
-- **Nama Organisasi:** SDIT Muhammadiyah Al-Kautsar Kartasura
+- **Nama Organisasi:** SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura
 - **Nama Singkat:** SDIT Muh Al-Kautsar
 - **Jenis:** AUM pendidikan (Sekolah Dasar Islam Terpadu, Swasta, NPSN `20310536`, Akreditasi `A`)
 - **Wilayah:** Jl. Cendana II RT 03/RW 03, Desa Gumpang, Kec. Kartasura, Kab. Sukoharjo, Jawa Tengah 57169
@@ -34,18 +34,19 @@ Website profil, layanan program pendidikan, berita, agenda, dan dashboard pengel
 | Kontak resmi (alamat, telepon kantor `(0271) 7652586`, email `info@sditmuhalkautsar.sch.id`) | [sditmuhalkautsar.sch.id/kontak-sekolah/](https://sditmuhalkautsar.sch.id/kontak-sekolah/) | 28 Desember 2026 |
 | Daftar 23 ekstrakurikuler & rekam jejak prestasi siswa | [sditmuhalkautsar.sch.id/ekstrakurikuler/](https://sditmuhalkautsar.sch.id/ekstrakurikuler/) & [prestasi-siswa/](https://sditmuhalkautsar.sch.id/prestasi-siswa/) | 28 Desember 2026 |
 | 9 arsip berita kegiatan sekolah (2020–2022) & riwayat agenda terlaksana | [sditmuhalkautsar.sch.id/feed/](https://sditmuhalkautsar.sch.id/feed/) & [category/artikel/](https://sditmuhalkautsar.sch.id/category/artikel/) | 28 Desember 2026 |
-| Brosur resmi Penerimaan Siswa Baru (PSB) & Banner Pendaftaran TA 2027/2028 (muqodimah, visi & misi terbaru, tujuan, 6 target pembelajaran, waktu pembelajaran full day school, 11 fasilitas sekolah, 28 ekstrakurikuler, 24 program unggulan, kuota & syarat PSB, timeline TA 2027/2028, serta akun media sosial resmi) | Brosur cetak resmi & papan informasi di lokasi SDIT Muhammadiyah Al-Kautsar Kartasura | 29 Desember 2026 |
+| Brosur resmi Penerimaan Siswa Baru (PSB) & Banner Pendaftaran TA 2027/2028 (muqodimah, visi & misi terbaru, tujuan, 6 target pembelajaran, waktu pembelajaran full day school, 11 fasilitas sekolah, 28 ekstrakurikuler, 24 program unggulan, kuota & syarat PSB, timeline TA 2027/2028, serta akun media sosial resmi) | Brosur cetak resmi & papan informasi di lokasi SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura | 29 Desember 2026 |
 | Foto gedung utama, papan nama sekolah, ruang kelas Reguler & ICP, ruang English Zone, koridor kelas, serta Laboratorium Bahasa & Komputer | Dokumentasi foto langsung di lokasi sekolah (seluruh foto dipilih bebas wajah siswa) | 29 Desember 2026 |
 | Data statistik TA 2026/2027 (751 siswa: 683 Reguler & 68 ICP; 28 kelas: 24 Reguler + 4 ICP; 76 guru & 16 tenaga kependidikan), jam layanan sekolah, serta daftar agenda Semester 1 (terlaksana) dan Semester 2 (akan datang) | Data langsung / wawancara pihak sekolah SDIT Muhammadiyah Al-Kautsar (TA 2026/2027) | 28 Desember 2026 |
 | Identitas NPSN `20310536` dan status Akreditasi `A` | Data Pokok Pendidikan (Dapodik) Kemendikdasmen | 28 Desember 2026 |
 | Berita prestasi Juara 1 Putra & Juara 2 Putri *Elementary Futsal Fest 2026* (22–23 Agustus 2026) | Jawa Pos Radar Solo | 28 Desember 2026 |
-| Tautan terkait resmi Muhammadiyah | [muhammadiyah.or.id](https://muhammadiyah.or.id), [pdmsukoharjo.or.id](https://pdmsukoharjo.or.id), [pwmjateng.com](https://pwmjateng.com), [suaramuhammadiyah.id](https://suaramuhammadiyah.id) | 28 Desember 2026 |
-| Logo Muhammadiyah | [Wikimedia Commons — File:Muhammadiyah.svg](https://commons.wikimedia.org/wiki/File:Muhammadiyah.svg) (K. H. Siradj Dahlan, vektor oleh Hibensis, lisensi CC BY-SA 4.0) | 10 Desember 2026 |
+| Tautan terkait resmi Muhammadiyah & akun media sosial resmi sekolah (disajikan via `GET /api/tautan/`) | [muhammadiyah.or.id](https://muhammadiyah.or.id), [pdmsukoharjo.or.id](https://pdmsukoharjo.or.id), [pwmjateng.com](https://pwmjateng.com), [suaramuhammadiyah.id](https://suaramuhammadiyah.id), serta [Linktree Resmi SDIT Muh Al-Kautsar](https://linktr.ee/sditmuhammadiyahalkautsar) (Instagram `@sditmuhammadiyahalkautsar`, YouTube `@sditmuhammadiyahalkautsar`, TikTok `@sditmuhalkautsar`, Facebook, Spotify *Qur'an Corner*) | 29 Desember 2026 |
+| Logo Sekolah SDIT Muhammadiyah Al-Kautsar | Diekstrak dari dokumen resmi sekolah (`frontend/public/logo-sekolah.png`) — digunakan atas persetujuan pihak sekolah | 29 Desember 2026 |
+| Logo Muhammadiyah | [Wikimedia Commons — File:Muhammadiyah.svg](https://commons.wikimedia.org/wiki/File:Muhammadiyah.svg) (K. H. Siradj Dahlan, vektor oleh Hibensis, lisensi CC BY-SA 4.0) — ditampilkan utuh tanpa diubah pada kartu naungan persyarikatan di footer | 10 Desember 2026 |
 | Ilustrasi grafis sampul berita arsip | Dibuat khusus oleh pengembang (`backend/website/seed_assets/images/berita-*.jpg`) tanpa menggunakan foto wajah siswa | 28 Desember 2026 |
 
 ### Izin Penggunaan Data & Perlindungan Data Pribadi
 
-- **Izin Dokumen Internal:** Dokumen `Struktur Organisasi 2627.pdf` diperoleh dari pihak terkait *(lengkapi nama pengurus/staf sekolah pemberi izin apabila telah dikonfirmasi secara tertulis)*.
+- **Izin Dokumen & Logo Sekolah:** Dokumen `Struktur Organisasi 2627.pdf`, data statistik TA 2026/2027, foto lokasi gedung/fasilitas, serta penggunaan **logo sekolah** (`frontend/public/logo-sekolah.png`) telah memperoleh persetujuan pihak sekolah *(lengkapi nama pengurus/staf sekolah pemberi izin di sini)*, sementara **Logo Muhammadiyah** dari Wikimedia Commons tetap ditampilkan secara utuh tanpa diubah di footer beserta atribusi CC BY-SA 4.0.
 - **Perlindungan Data Pribadi:**
   - Tidak menampilkan foto anak/siswa yang wajahnya dapat dikenali (seluruh foto gedung dan ruang kelas yang ditampilkan diambil dalam kondisi ruang kosong tanpa siswa; brosur dan banner yang memuat foto siswa hanya diambil teks informasinya saja).
   - Tidak menampilkan NIP, NIK, alamat rumah, maupun nomor HP pribadi guru/panitia; seluruh kontak menggunakan telepon kantor resmi `(0271) 7652586`, email resmi sekolah `info@sditmuhalkautsar.sch.id`, dan kanal media sosial resmi sekolah.
@@ -274,7 +275,8 @@ Akun staf (`is_staff=True`) untuk menguji login `/masuk` dan dashboard `/kelola`
 
 ## Atribusi
 
-- **Logo Muhammadiyah:** K. H. Siradj Dahlan, vektor oleh Hibensis, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muhammadiyah.svg), lisensi CC BY-SA 4.0.
-- **Foto Gedung & Fasilitas Sekolah:** Dokumentasi langsung lokasi SDIT Muhammadiyah Al-Kautsar Kartasura (`backend/website/seed_assets/images/hero-sekolah.jpg`, `layanan-*.jpg`, dan `frontend/public/fasilitas/*.jpg`), tanpa menampilkan wajah siswa.
+- **Logo Muhammadiyah:** K. H. Siradj Dahlan, vektor oleh Hibensis, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muhammadiyah.svg), lisensi CC BY-SA 4.0 (ditampilkan utuh tanpa diubah pada footer).
+- **Logo Sekolah:** Logo resmi SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura (`frontend/public/logo-sekolah.png`), digunakan atas persetujuan pihak sekolah.
+- **Foto Gedung & Fasilitas Sekolah:** Dokumentasi langsung lokasi SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura (`backend/website/seed_assets/images/hero-sekolah.jpg`, `layanan-*.jpg`, dan `frontend/public/fasilitas/*.jpg`), tanpa menampilkan wajah siswa.
 - **Ilustrasi Grafis Sampul Berita:** Dibuat khusus untuk portal tugas kuliah ini tanpa menampilkan foto wajah peserta didik.
 - **Dokumen Struktur Organisasi:** Bagan Struktur Organisasi SDIT Muhammadiyah Al-Kautsar Tahun Ajaran 2026/2027 (`frontend/public/struktur-organisasi-2026-2027.pdf`).

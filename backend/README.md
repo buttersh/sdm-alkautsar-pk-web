@@ -1,6 +1,6 @@
 # Backend
 
-Backend Django 6 + Django REST Framework untuk website **SDIT Muhammadiyah Al-Kautsar Kartasura**.
+Backend Django 6 + Django REST Framework untuk website **SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura**.
 
 ## Menjalankan Lokal
 

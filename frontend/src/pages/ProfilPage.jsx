@@ -162,7 +162,7 @@ export default function ProfilPage() {
 
   usePageMeta(
     "Profil Sekolah",
-    "Tentang, sejarah, visi, misi, fasilitas gedung, struktur organisasi 2026/2027, dan jajaran pimpinan SDIT Muhammadiyah Al-Kautsar Kartasura."
+    "Tentang, sejarah, visi, misi, fasilitas gedung, struktur organisasi 2026/2027, dan jajaran pimpinan SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
   );
 
   useEffect(() => {
@@ -205,7 +205,7 @@ export default function ProfilPage() {
           <p>
             Mengenal lebih dekat identitas, sejarah, visi, misi, fasilitas
             gedung, serta jajaran pimpinan{" "}
-            {profil?.nama || "SDIT Muhammadiyah Al-Kautsar Kartasura"}.
+            {profil?.nama || "SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura"}.
           </p>
         </div>
       </section>

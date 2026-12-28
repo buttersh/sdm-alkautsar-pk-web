@@ -1,8 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
-import { ExternalLink, Lock, Menu, X } from "lucide-react";
+import {
+  Clock,
+  ExternalLink,
+  Lock,
+  Mail,
+  MapPin,
+  Menu,
+  Phone,
+  X,
+} from "lucide-react";
 import { apiFetch } from "../lib/api";
+import { splitTautan } from "../lib/socialLinks";
 import { useAuth } from "../context/useAuth";
+import SocialIcon from "./SocialIcon";
 
 const NAV_ITEMS = [
   { to: "/", label: "Beranda", end: true },
@@ -16,8 +27,18 @@ const NAV_ITEMS = [
 export default function Layout() {
   const { isAuthenticated } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [profil, setProfil] = useState(null);
   const [tautan, setTautan] = useState([]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -37,11 +58,12 @@ export default function Layout() {
 
   const namaSingkat = profil?.nama_singkat || "SDIT Muh Al-Kautsar";
   const namaLengkap =
-    profil?.nama || "SDIT Muhammadiyah Al-Kautsar Kartasura";
+    profil?.nama || "SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura";
+  const { socialLinks, orgLinks } = splitTautan(tautan);
 
   return (
     <div className="site-shell">
-      <header className="site-header">
+      <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
         <div className="container header-inner">
           <Link
             to="/"
@@ -49,11 +71,11 @@ export default function Layout() {
             onClick={() => setMenuOpen(false)}
           >
             <img
-              src="/logo-muhammadiyah.svg"
-              alt="Logo Muhammadiyah"
+              src="/logo-sekolah.png"
+              alt="Logo SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura"
               className="brand-logo"
-              width="40"
-              height="40"
+              width="42"
+              height="42"
             />
             <div className="brand-text">
               <span className="brand-title">{namaSingkat}</span>
@@ -102,18 +124,19 @@ export default function Layout() {
       </header>
 
       <main className="site-main">
-        <Outlet context={{ profil }} />
+        <Outlet context={{ profil, tautan }} />
       </main>
 
       <footer className="site-footer">
         <div className="container footer-grid">
-          <div className="footer-col">
+          <div className="footer-col footer-col-brand">
             <div className="footer-brand">
               <img
-                src="/logo-muhammadiyah.svg"
-                alt="Logo Muhammadiyah"
-                width="36"
-                height="36"
+                src="/logo-sekolah.png"
+                alt="Logo SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura"
+                width="46"
+                height="46"
+                className="footer-school-logo"
               />
               <div>
                 <h3>{namaLengkap}</h3>
@@ -124,25 +147,69 @@ export default function Layout() {
               </div>
             </div>
             <p className="footer-desc">
-              {profil?.alamat ||
-                "Jl. Cendana II RT 03/RW 03, Desa Gumpang, Kec. Kartasura, Kab. Sukoharjo, Jawa Tengah 57169"}
+              <MapPin size={14} className="footer-inline-icon" />
+              <span>
+                {profil?.alamat ||
+                  "Jl. Cendana II RT 03/RW 03, Desa Gumpang, Kec. Kartasura, Kab. Sukoharjo, Jawa Tengah 57169"}
+              </span>
             </p>
+
+            {socialLinks.length > 0 && (
+              <div className="footer-social-wrap">
+                <span className="footer-social-label">Media Sosial Resmi</span>
+                <div className="footer-social-grid">
+                  {socialLinks.map((item) => (
+                    <a
+                      key={item.id}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="footer-social-btn"
+                      title={item.nama}
+                      aria-label={item.nama}
+                    >
+                      <SocialIcon platform={item.platform} size={16} />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="footer-col">
             <h4>Kontak Resmi</h4>
-            <ul className="footer-list">
-              <li>Telepon: {profil?.telepon || "Belum tersedia"}</li>
-              <li>Email: {profil?.email || "Belum tersedia"}</li>
-              <li>Jam Layanan: {profil?.jam_layanan || "Belum tersedia"}</li>
+            <ul className="footer-contact-list">
+              <li>
+                <Phone size={15} />
+                <div>
+                  <span className="footer-contact-label">Telepon Kantor</span>
+                  <span>{profil?.telepon || "Belum tersedia"}</span>
+                </div>
+              </li>
+              <li>
+                <Mail size={15} />
+                <div>
+                  <span className="footer-contact-label">Email Resmi</span>
+                  <span>{profil?.email || "Belum tersedia"}</span>
+                </div>
+              </li>
+              <li>
+                <Clock size={15} />
+                <div>
+                  <span className="footer-contact-label">Jam Layanan</span>
+                  <span className="multiline-text">
+                    {profil?.jam_layanan || "Belum tersedia"}
+                  </span>
+                </div>
+              </li>
             </ul>
           </div>
 
           <div className="footer-col">
             <h4>Tautan Terkait</h4>
-            {tautan.length > 0 ? (
+            {orgLinks.length > 0 ? (
               <ul className="footer-list">
-                {tautan.map((item) => (
+                {orgLinks.map((item) => (
                   <li key={item.id}>
                     <a
                       href={item.url}
@@ -150,7 +217,8 @@ export default function Layout() {
                       rel="noopener noreferrer"
                       className="footer-ext-link"
                     >
-                      {item.nama} <ExternalLink size={13} />
+                      <span>{item.nama}</span>
+                      <ExternalLink size={13} />
                     </a>
                   </li>
                 ))}
@@ -158,6 +226,35 @@ export default function Layout() {
             ) : (
               <p className="footer-muted">Tautan belum tersedia.</p>
             )}
+          </div>
+
+          <div className="footer-col">
+            <h4>Naungan Persyarikatan</h4>
+            <div className="footer-muh-card">
+              <img
+                src="/logo-muhammadiyah.svg"
+                alt="Logo Muhammadiyah"
+                width="54"
+                height="54"
+                className="footer-muh-logo"
+              />
+              <div>
+                <strong>Amal Usaha Muhammadiyah</strong>
+                <p>
+                  Binaan{" "}
+                  {profil?.organisasi_induk ||
+                    "PCM Kartasura / PDM Kab. Sukoharjo"}
+                </p>
+                <a
+                  href="https://muhammadiyah.or.id"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-ext-link"
+                >
+                  muhammadiyah.or.id <ExternalLink size={12} />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -176,10 +273,10 @@ export default function Layout() {
               >
                 Wikimedia Commons
               </a>
-              , lisensi CC BY-SA 4.0. Foto gedung &amp; fasilitas sekolah
-              didokumentasikan langsung di lokasi tanpa menampilkan wajah siswa;
-              ilustrasi sampul berita dibuat khusus untuk portal tugas kuliah
-              (sumber lengkap di README repositori).
+              , lisensi CC BY-SA 4.0. Logo sekolah digunakan atas persetujuan
+              pihak sekolah. Foto gedung &amp; fasilitas didokumentasikan
+              langsung di lokasi tanpa menampilkan wajah siswa; ilustrasi sampul
+              berita dibuat khusus untuk portal tugas kuliah.
             </p>
           </div>
         </div>

@@ -17,7 +17,7 @@ export default function MasukPage() {
 
   usePageMeta(
     "Masuk Pengurus",
-    "Halaman login pengurus SDIT Muhammadiyah Al-Kautsar Kartasura untuk mengelola berita dan pesan masuk."
+    "Halaman login pengurus SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura untuk mengelola berita dan pesan masuk."
   );
 
   const destination = location.state?.from?.pathname || "/kelola";

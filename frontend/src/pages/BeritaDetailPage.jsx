@@ -29,7 +29,7 @@ export default function BeritaDetailPage() {
       ? "404 — Berita Tidak Ditemukan"
       : berita?.judul || "Detail Berita",
     berita?.ringkasan ||
-    "Baca informasi lengkap kegiatan SDIT Muhammadiyah Al-Kautsar Kartasura."
+    "Baca informasi lengkap kegiatan SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
   );
 
   useEffect(() => {

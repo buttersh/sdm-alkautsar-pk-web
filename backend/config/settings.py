@@ -177,8 +177,8 @@ SIMPLE_JWT = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "API Website SDIT Muhammadiyah Al-Kautsar Kartasura",
-    "DESCRIPTION": "REST API profil, pengurus, layanan/program, berita, agenda, pesan masuk, dan tautan terkait SDIT Muhammadiyah Al-Kautsar Kartasura.",
+    "TITLE": "API Website SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura",
+    "DESCRIPTION": "REST API profil, pengurus, layanan/program, berita, agenda, pesan masuk, dan tautan terkait SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura.",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
 }

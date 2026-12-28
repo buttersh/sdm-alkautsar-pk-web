@@ -27,7 +27,7 @@ export default function LayananDetailPage() {
       ? "404 — Layanan Tidak Ditemukan"
       : item?.nama || "Detail Layanan",
     item?.ringkasan ||
-      "Informasi lengkap program dan layanan SDIT Muhammadiyah Al-Kautsar Kartasura."
+      "Informasi lengkap program dan layanan SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
   );
 
   useEffect(() => {

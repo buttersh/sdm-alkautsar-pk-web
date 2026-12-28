@@ -10,7 +10,7 @@ from .models import (
     TautanTerkait,
 )
 
-admin.site.site_header = "Admin Website SDIT Muhammadiyah Al-Kautsar Kartasura"
+admin.site.site_header = "Admin Website SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura"
 admin.site.site_title = "Admin SDIT Muh Al-Kautsar"
 admin.site.index_title = "Pengelolaan Konten Website"
 

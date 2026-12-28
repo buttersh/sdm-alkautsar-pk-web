@@ -53,7 +53,7 @@ export default function AgendaPage() {
 
   usePageMeta(
     "Agenda Kegiatan",
-    "Jadwal kegiatan mendatang dan arsip kegiatan terlaksana SDIT Muhammadiyah Al-Kautsar Kartasura."
+    "Jadwal kegiatan mendatang dan arsip kegiatan terlaksana SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
   );
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 # Frontend
 
-Aplikasi React + Vite + React Router untuk website **SDIT Muhammadiyah Al-Kautsar Kartasura**.
+Aplikasi React + Vite + React Router untuk website **SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura**.
 
 ## Menjalankan Lokal
 

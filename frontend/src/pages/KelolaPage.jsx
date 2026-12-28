@@ -67,7 +67,7 @@ export default function KelolaPage() {
 
   usePageMeta(
     "Dashboard Pengurus",
-    "Kelola berita sekolah dan pantau pesan masuk pengunjung SDIT Muhammadiyah Al-Kautsar Kartasura."
+    "Kelola berita sekolah dan pantau pesan masuk pengunjung SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
   );
 
   useEffect(() => {

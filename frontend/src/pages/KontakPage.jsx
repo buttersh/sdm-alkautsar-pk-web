@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Clock, ExternalLink, Mail, MapPin, Phone, Send } from "lucide-react";
 import { apiFetch } from "../lib/api";
+import { splitTautan } from "../lib/socialLinks";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { ErrorState, LoadingState } from "../components/StatusBox";
+import SocialIcon from "../components/SocialIcon";
 
 const INITIAL_FORM = {
   nama: "",
@@ -22,6 +24,7 @@ export default function KontakPage() {
     loading: true,
     error: "",
     profil: null,
+    socialLinks: [],
   });
 
   const [form, setForm] = useState(INITIAL_FORM);
@@ -32,15 +35,26 @@ export default function KontakPage() {
 
   usePageMeta(
     "Kontak",
-    "Alamat, peta lokasi, jam layanan, kontak resmi, dan formulir pesan SDIT Muhammadiyah Al-Kautsar Kartasura."
+    "Alamat, peta lokasi, jam layanan, kontak resmi, dan formulir pesan SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
   );
 
   useEffect(() => {
     let active = true;
-    apiFetch("/api/profil/")
-      .then((data) => {
+    Promise.all([
+      apiFetch("/api/profil/"),
+      apiFetch("/api/tautan/").catch(() => []),
+    ])
+      .then(([data, tautanData]) => {
         if (!active) return;
-        setProfilState({ loading: false, error: "", profil: data });
+        const { socialLinks } = splitTautan(
+          Array.isArray(tautanData) ? tautanData : []
+        );
+        setProfilState({
+          loading: false,
+          error: "",
+          profil: data,
+          socialLinks,
+        });
       })
       .catch((err) => {
         if (!active) return;
@@ -111,7 +125,12 @@ export default function KontakPage() {
     }
   }
 
-  const { loading: loadingProfil, error: profilError, profil } = profilState;
+  const {
+    loading: loadingProfil,
+    error: profilError,
+    profil,
+    socialLinks,
+  } = profilState;
 
   return (
     <>
@@ -217,6 +236,7 @@ export default function KontakPage() {
                     <div>
                       <strong>Jam Layanan &amp; PSB</strong>
                       <p
+                        className="multiline-text"
                         style={{
                           margin: "0.2rem 0 0",
                           color: "var(--text-muted)",
@@ -226,27 +246,44 @@ export default function KontakPage() {
                       </p>
                       <p
                         style={{
-                          margin: "0.25rem 0 0",
-                          fontSize: "0.86rem",
+                          margin: "0.3rem 0 0",
+                          fontSize: "0.85rem",
                           color: "var(--text-muted)",
                         }}
                       >
-                        Pelayanan Pendaftaran Siswa Baru (PSB): Pukul
-                        08.00–11.00 WIB (Kuota Reguler 112 siswa · ICP 40
-                        siswa).
+                        Kuota PSB: Reguler 112 siswa · ICP 40 siswa.
                       </p>
                     </div>
                   </div>
 
-                  <div className="social-chips">
-                    <span className="badge badge-draf">
-                      IG: @jayaalkautsarku
-                    </span>
-                    <span className="badge badge-draf">FB: Alkautsar Jaya</span>
-                    <span className="badge badge-draf">
-                      YouTube: AL KAUTSAR JAYA
-                    </span>
-                  </div>
+                  {socialLinks.length > 0 && (
+                    <div>
+                      <strong
+                        style={{
+                          display: "block",
+                          marginBottom: "0.45rem",
+                          fontSize: "0.92rem",
+                        }}
+                      >
+                        Media Sosial Resmi
+                      </strong>
+                      <div className="social-chips">
+                        {socialLinks.map((item) => (
+                          <a
+                            key={item.id}
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="contact-social-btn"
+                            title={item.nama}
+                            aria-label={item.nama}
+                          >
+                            <SocialIcon platform={item.platform} size={16} />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </section>
@@ -274,7 +311,7 @@ export default function KontakPage() {
               </div>
               <div className="map-embed-wrap">
                 <iframe
-                  title="Peta Lokasi SDIT Muhammadiyah Al-Kautsar Kartasura"
+                  title="Peta Lokasi SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura"
                   src={MAPS_EMBED_URL}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

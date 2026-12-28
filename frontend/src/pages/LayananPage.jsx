@@ -15,7 +15,7 @@ export default function LayananPage() {
 
   usePageMeta(
     "Program & Layanan",
-    "Daftar program unggulan, tahfidz, ICP, ekstrakurikuler, dan layanan pendidikan SDIT Muhammadiyah Al-Kautsar Kartasura."
+    "Daftar program unggulan, tahfidz, ICP, ekstrakurikuler, dan layanan pendidikan SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
   );
 
   useEffect(() => {
@@ -55,7 +55,7 @@ export default function LayananPage() {
           <p>
             Berbagai layanan pendidikan, pembinaan keislaman, ekstrakurikuler,
             dan pengembangan potensi peserta didik di SDIT Muhammadiyah
-            Al-Kautsar Kartasura.
+            Al-Kautsar Gumpang Kartasura.
           </p>
         </div>
       </section>

@@ -20,7 +20,7 @@ export default function BerandaPage() {
 
   usePageMeta(
     "Beranda",
-    "Informasi profil, program unggulan, berita terbaru, dan agenda kegiatan SDIT Muhammadiyah Al-Kautsar Kartasura."
+    "Informasi profil, program unggulan, berita terbaru, dan agenda kegiatan SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
   );
 
   useEffect(() => {
@@ -112,10 +112,10 @@ export default function BerandaPage() {
             ) : (
               <div className="hero-placeholder">
                 <img
-                  src="/logo-muhammadiyah.svg"
-                  alt="Logo Muhammadiyah"
-                  width="76"
-                  height="76"
+                  src="/logo-sekolah.png"
+                  alt="Logo SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura"
+                  width="82"
+                  height="82"
                 />
                 <span>Gambar utama sekolah belum tersedia</span>
               </div>

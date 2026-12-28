@@ -31,7 +31,7 @@ class WebsiteAPITestCase(APITestCase):
         self.now = timezone.now()
 
         self.profil = Profil.objects.create(
-            nama="SDIT Muhammadiyah Al-Kautsar Kartasura",
+            nama="SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura",
             nama_singkat="SDIT Muh Al-Kautsar",
             jenis=Profil.JenisOrganisasi.AUM_PENDIDIKAN,
             organisasi_induk="PCM Kartasura",
@@ -344,4 +344,4 @@ class WebsiteAPITestCase(APITestCase):
                 self.assertGreaterEqual(Layanan.objects.count(), 6)
                 self.assertGreaterEqual(Berita.objects.terbit().count(), 7)
                 self.assertGreaterEqual(Agenda.objects.count(), 12)
-                self.assertGreaterEqual(TautanTerkait.objects.count(), 4)
+                self.assertGreaterEqual(TautanTerkait.objects.count(), 10)

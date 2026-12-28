@@ -40,7 +40,7 @@ export default function BeritaPage() {
       : page > 1
       ? `Berita & Informasi (Halaman ${page})`
       : "Berita & Informasi",
-    "Berita kegiatan, prestasi, dan pengumuman SDIT Muhammadiyah Al-Kautsar Kartasura."
+    "Berita kegiatan, prestasi, dan pengumuman SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
   );
 
   useEffect(() => {
@@ -102,7 +102,7 @@ export default function BeritaPage() {
           <h1>Berita &amp; Pengumuman</h1>
           <p>
             Kabar terbaru seputar kegiatan pembelajaran, prestasi, dan informasi
-            SDIT Muhammadiyah Al-Kautsar Kartasura.
+            SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura.
           </p>
         </div>
       </section>
