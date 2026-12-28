@@ -19,11 +19,13 @@ export default function BeritaDetailPage() {
   });
 
   const currentKey = `${slug}:${reloadKey}`;
-  const loading = state.key !== currentKey;
-  const berita = loading ? null : state.berita;
-  const lainnya = loading ? [] : state.lainnya;
-  const notFound = !loading && state.notFound;
-  const error = !loading ? state.error : "";
+  const isFetching = state.key !== currentKey;
+  const initialLoading = isFetching && !state.berita;
+  const isTransitioning = isFetching && Boolean(state.berita);
+  const berita = state.berita;
+  const lainnya = state.lainnya;
+  const notFound = !isFetching && state.notFound;
+  const error = !isFetching ? state.error : "";
 
   usePageMeta(
     notFound
@@ -44,7 +46,7 @@ export default function BeritaDetailPage() {
         const otherItems = Array.isArray(listRes?.results)
           ? listRes.results
               .filter((item) => item.slug !== detailRes.slug)
-              .slice(0, 3)
+              .slice(0, 4)
           : [];
         setState({
           key: currentKey,
@@ -65,13 +67,12 @@ export default function BeritaDetailPage() {
             notFound: true,
           });
         } else {
-          setState({
+          setState((prev) => ({
+            ...prev,
             key: currentKey,
-            berita: null,
-            lainnya: [],
             error: err.message,
             notFound: false,
-          });
+          }));
         }
       });
     return () => {
@@ -92,92 +93,84 @@ export default function BeritaDetailPage() {
 
   return (
     <div className="container section">
-      <div style={{ marginBottom: "1.2rem" }}>
+      <div style={{ marginBottom: "1.25rem" }}>
         <Link to="/berita" className="btn btn-outline btn-sm">
           <ArrowLeft size={14} /> Kembali ke Berita
         </Link>
       </div>
 
-      {loading ? (
+      {initialLoading ? (
         <LoadingState text="Memuat isi berita..." />
-      ) : error ? (
+      ) : error && !berita ? (
         <ErrorState
           message={error}
           onRetry={() => setReloadKey((k) => k + 1)}
         />
       ) : (
-        <>
-          <article className="panel" style={{ maxWidth: "820px" }}>
+        <div
+          className={`detail-layout ${
+            isTransitioning ? "is-transitioning" : "detail-fade-in"
+          }`}
+          key={berita?.slug || slug}
+        >
+          <article className="panel detail-article">
             <div className="card-meta" style={{ marginBottom: "0.65rem" }}>
               <Calendar size={14} />
-              <span>
-                {formatTanggal(berita.tanggal_terbit, true)} WIB
-              </span>
+              <span>{formatTanggal(berita.tanggal_terbit, true)} WIB</span>
             </div>
 
             <h1>{berita.judul}</h1>
-            <p style={{ color: "var(--text-muted)", fontSize: "1rem" }}>
-              {berita.ringkasan}
-            </p>
+            <p className="detail-lead">{berita.ringkasan}</p>
 
             {berita.gambar_sampul && (
-              <div
-                className="card-img-wrap"
-                style={{ borderRadius: "10px", margin: "1.25rem 0" }}
-              >
+              <div className="detail-cover">
                 <img src={berita.gambar_sampul} alt={berita.judul} />
               </div>
             )}
 
-            <div style={{ marginTop: "1rem" }}>
-              <RichProse text={berita.isi} />
+            <div style={{ marginTop: "1.25rem" }}>
+              <RichProse text={berita.isi} structured showSourceButton />
             </div>
           </article>
 
           {lainnya.length > 0 && (
-            <section className="related-section">
-              <div className="section-head">
-                <div>
+            <aside className="detail-sidebar" aria-label="Berita lainnya">
+              <div className="panel sidebar-panel">
+                <div className="sidebar-head">
                   <h2>Berita Lainnya</h2>
+                  <Link to="/berita" className="section-more">
+                    Semua <ArrowRight size={13} />
+                  </Link>
                 </div>
-                <Link to="/berita" className="section-more">
-                  Semua berita <ArrowRight size={14} />
-                </Link>
-              </div>
 
-              <div className="card-grid">
-                {lainnya.map((item) => (
-                  <article key={item.id} className="card">
-                    <div className="card-img-wrap">
-                      {item.gambar_sampul ? (
+                <div className="sidebar-list">
+                  {lainnya.map((item) => (
+                    <Link
+                      key={item.id}
+                      to={`/berita/${item.slug}`}
+                      className="sidebar-item"
+                    >
+                      {item.gambar_sampul && (
                         <img
                           src={item.gambar_sampul}
                           alt={item.judul}
+                          className="sidebar-thumb"
                           loading="lazy"
                         />
-                      ) : (
-                        <div className="card-img-fallback">Berita Sekolah</div>
                       )}
-                    </div>
-                    <div className="card-body">
-                      <div className="card-meta">
-                        <Calendar size={13} />
-                        <span>{formatTanggal(item.tanggal_terbit)}</span>
+                      <div className="sidebar-item-body">
+                        <span className="sidebar-date">
+                          {formatTanggal(item.tanggal_terbit)}
+                        </span>
+                        <strong>{item.judul}</strong>
                       </div>
-                      <h3 className="card-title">
-                        <Link to={`/berita/${item.slug}`}>{item.judul}</Link>
-                      </h3>
-                      <p className="card-text line-clamp-2">{item.ringkasan}</p>
-                      <Link to={`/berita/${item.slug}`} className="card-more">
-                        Baca berita <ArrowRight size={14} />
-                      </Link>
-                    </div>
-                  </article>
-                ))}
+                    </Link>
+                  ))}
+                </div>
               </div>
-            </section>
+            </aside>
           )}
-        </>
+        </div>
       )}
     </div>
   );

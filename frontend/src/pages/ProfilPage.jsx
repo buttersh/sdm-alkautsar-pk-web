@@ -363,13 +363,14 @@ export default function ProfilPage() {
                 </div>
               </div>
 
-              <div className="facility-tags">
+              <ul className="facility-grid">
                 {FASILITAS_SEKOLAH.map((fas) => (
-                  <span key={fas} className="facility-tag">
-                    {fas}
-                  </span>
+                  <li key={fas} className="facility-grid-item">
+                    <CheckCircle2 size={16} />
+                    <span>{fas}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
 
               <div className="facility-gallery">
                 {visiblePhotos.map((foto) => (

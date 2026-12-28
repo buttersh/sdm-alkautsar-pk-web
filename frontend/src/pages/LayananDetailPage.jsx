@@ -18,10 +18,12 @@ export default function LayananDetailPage() {
   });
 
   const currentKey = `${slug}:${reloadKey}`;
-  const loading = state.key !== currentKey;
-  const item = loading ? null : state.item;
-  const notFound = !loading && state.notFound;
-  const error = !loading ? state.error : "";
+  const isFetching = state.key !== currentKey;
+  const loading = isFetching && !state.item;
+  const isTransitioning = isFetching && Boolean(state.item);
+  const item = state.item;
+  const notFound = !isFetching && state.notFound;
+  const error = !isFetching ? state.error : "";
 
   usePageMeta(
     notFound
@@ -43,12 +45,12 @@ export default function LayananDetailPage() {
         if (err.status === 404) {
           setState({ key: currentKey, item: null, error: "", notFound: true });
         } else {
-          setState({
+          setState((prev) => ({
+            ...prev,
             key: currentKey,
-            item: null,
             error: err.message,
             notFound: false,
-          });
+          }));
         }
       });
     return () => {
@@ -69,56 +71,57 @@ export default function LayananDetailPage() {
 
   return (
     <div className="container section">
-      <div style={{ marginBottom: "1.2rem" }}>
-        <Link to="/layanan" className="btn btn-outline btn-sm">
-          <ArrowLeft size={14} /> Kembali ke Layanan
-        </Link>
-      </div>
+      <div className="detail-shell">
+        <div style={{ marginBottom: "1.2rem" }}>
+          <Link to="/layanan" className="btn btn-outline btn-sm">
+            <ArrowLeft size={14} /> Kembali ke Layanan
+          </Link>
+        </div>
 
-      {loading ? (
-        <LoadingState text="Memuat detail layanan..." />
-      ) : error ? (
-        <ErrorState
-          message={error}
-          onRetry={() => setReloadKey((k) => k + 1)}
-        />
-      ) : (
-        <article className="panel" style={{ maxWidth: "820px" }}>
-          <h1>{item.nama}</h1>
-          <p style={{ color: "var(--text-muted)", fontSize: "1rem" }}>
-            {item.ringkasan}
-          </p>
-
-          {item.gambar && (
-            <div
-              className="card-img-wrap"
-              style={{ borderRadius: "10px", margin: "1.25rem 0" }}
-            >
-              <img src={item.gambar} alt={item.nama} />
-            </div>
-          )}
-
-          <div style={{ marginTop: "1rem" }}>
-            <RichProse text={item.deskripsi} />
-          </div>
-
-          <hr
-            style={{
-              border: 0,
-              borderTop: "1px solid var(--border)",
-              margin: "1.75rem 0 1.15rem",
-            }}
+        {loading ? (
+          <LoadingState text="Memuat detail layanan..." />
+        ) : error && !item ? (
+          <ErrorState
+            message={error}
+            onRetry={() => setReloadKey((k) => k + 1)}
           />
-          <div style={{ display: "flex", gap: "0.65rem", flexWrap: "wrap" }}>
-            <Link to="/kontak" className="btn btn-primary btn-sm">
-              Tanyakan Program Ini
-            </Link>
-            <Link to="/layanan" className="btn btn-outline btn-sm">
-              Layanan Lainnya
-            </Link>
-          </div>
-        </article>
-      )}
+        ) : (
+          <article
+            className={`panel detail-article ${
+              isTransitioning ? "is-transitioning" : "detail-fade-in"
+            }`}
+          >
+            <h1>{item.nama}</h1>
+            <p className="detail-lead">{item.ringkasan}</p>
+
+            {item.gambar && (
+              <div className="detail-cover">
+                <img src={item.gambar} alt={item.nama} />
+              </div>
+            )}
+
+            <div style={{ marginTop: "1.25rem" }}>
+              <RichProse text={item.deskripsi} structured />
+            </div>
+
+            <hr
+              style={{
+                border: 0,
+                borderTop: "1px solid var(--border)",
+                margin: "1.75rem 0 1.15rem",
+              }}
+            />
+            <div style={{ display: "flex", gap: "0.65rem", flexWrap: "wrap" }}>
+              <Link to="/kontak" className="btn btn-primary btn-sm">
+                Tanyakan Program Ini
+              </Link>
+              <Link to="/layanan" className="btn btn-outline btn-sm">
+                Layanan Lainnya
+              </Link>
+            </div>
+          </article>
+        )}
+      </div>
     </div>
   );
 }

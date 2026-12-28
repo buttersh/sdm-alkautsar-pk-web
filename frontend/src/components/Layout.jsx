@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   Clock,
   ExternalLink,
@@ -26,10 +26,15 @@ const NAV_ITEMS = [
 
 export default function Layout() {
   const { isAuthenticated } = useAuth();
+  const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [profil, setProfil] = useState(null);
   const [tautan, setTautan] = useState([]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => {
