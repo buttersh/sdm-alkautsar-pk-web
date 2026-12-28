@@ -101,7 +101,7 @@ export default function KontakPage() {
       });
       setForm(INITIAL_FORM);
       setSubmitSuccess(
-        "Terima kasih, pesan kamu berhasil dikirim dan telah tersimpan untuk ditindaklanjuti pengurus."
+        "Pesan berhasil dikirim. Terima kasih telah menghubungi kami."
       );
     } catch (err) {
       if (err.status === 400 && err.data && typeof err.data === "object") {
@@ -136,10 +136,10 @@ export default function KontakPage() {
     <>
       <section className="page-hero">
         <div className="container">
-          <h1>Kontak &amp; Layanan Informasi</h1>
+          <h1>Kontak Sekolah</h1>
           <p>
-            Hubungi sekretariat sekolah untuk pertanyaan seputar program
-            pendidikan, PPDB, atau kirimkan pesan melalui formulir di bawah ini.
+            Alamat sekolah, jam layanan, peta lokasi, dan formulir pesan untuk
+            wali murid maupun masyarakat.
           </p>
         </div>
       </section>
@@ -322,9 +322,15 @@ export default function KontakPage() {
 
           <section className="panel">
             <h2>Kirim Pesan</h2>
-            <p style={{ color: "var(--text-muted)", marginBottom: "1.25rem" }}>
-              Pesan yang dikirim akan tersimpan di sistem dan tampil di
-              dashboard pengurus sekolah.
+            <p
+              style={{
+                color: "var(--text-muted)",
+                marginBottom: "1.15rem",
+                fontSize: "0.9rem",
+              }}
+            >
+              Ada pertanyaan seputar pendaftaran atau kegiatan sekolah? Kirim
+              pesan lewat formulir ini.
             </p>
 
             {submitSuccess && (

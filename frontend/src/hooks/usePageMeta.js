@@ -4,7 +4,7 @@ const DEFAULT_SUFFIX = "SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura";
 
 export function usePageMeta(title, description) {
   useEffect(() => {
-    document.title = title ? `${title} — ${DEFAULT_SUFFIX}` : DEFAULT_SUFFIX;
+    document.title = title ? `${title} | ${DEFAULT_SUFFIX}` : DEFAULT_SUFFIX;
 
     if (description) {
       let meta = document.querySelector('meta[name="description"]');

@@ -81,7 +81,7 @@ class Pengurus(models.Model):
         verbose_name_plural = "Pengurus"
 
     def __str__(self):
-        return f"{self.nama} — {self.jabatan}"
+        return f"{self.nama} ({self.jabatan})"
 
 
 class Layanan(models.Model):
@@ -178,7 +178,7 @@ class PesanMasuk(models.Model):
         verbose_name_plural = "Pesan Masuk"
 
     def __str__(self):
-        return f"{self.subjek} — {self.nama}"
+        return f"{self.subjek} ({self.nama})"
 
 
 class TautanTerkait(models.Model):

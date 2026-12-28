@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Calendar, Search, X } from "lucide-react";
+import { ArrowRight, Calendar, Search, X } from "lucide-react";
 import { apiFetch, formatTanggal } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { ErrorState, LoadingState } from "../components/StatusBox";
@@ -10,7 +10,8 @@ const PAGE_SIZE = 6;
 export default function BeritaPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const rawPage = Number(searchParams.get("page") || "1");
-  const page = Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
+  const page =
+    Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
   const activeQuery = (
     searchParams.get("q") ??
     searchParams.get("search") ??
@@ -38,9 +39,9 @@ export default function BeritaPage() {
     activeQuery
       ? `Cari Berita: ${activeQuery}`
       : page > 1
-      ? `Berita & Informasi (Halaman ${page})`
-      : "Berita & Informasi",
-    "Berita kegiatan, prestasi, dan pengumuman SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
+      ? `Berita (Halaman ${page})`
+      : "Berita",
+    "Berita kegiatan, prestasi siswa, dan informasi SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
   );
 
   useEffect(() => {
@@ -100,10 +101,7 @@ export default function BeritaPage() {
       <section className="page-hero">
         <div className="container">
           <h1>Berita &amp; Pengumuman</h1>
-          <p>
-            Kabar terbaru seputar kegiatan pembelajaran, prestasi, dan informasi
-            SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura.
-          </p>
+          <p>Kabar kegiatan, prestasi siswa, dan informasi sekolah.</p>
         </div>
       </section>
 
@@ -122,7 +120,7 @@ export default function BeritaPage() {
             defaultValue={activeQuery}
           />
           <button type="submit" className="btn btn-primary">
-            <Search size={16} /> Cari
+            <Search size={15} /> Cari
           </button>
           {activeQuery && (
             <button
@@ -130,14 +128,20 @@ export default function BeritaPage() {
               className="btn btn-outline"
               onClick={handleResetSearch}
             >
-              <X size={16} /> Reset
+              <X size={15} /> Reset
             </button>
           )}
         </form>
 
         {activeQuery && !loading && !error && (
-          <p style={{ color: "var(--text-muted)", marginBottom: "1.25rem" }}>
-            Menampilkan <strong>{result.count}</strong> hasil untuk kata kunci{" "}
+          <p
+            style={{
+              color: "var(--text-muted)",
+              marginBottom: "1.15rem",
+              fontSize: "0.9rem",
+            }}
+          >
+            Ditemukan <strong>{result.count}</strong> berita untuk{" "}
             <strong>&ldquo;{activeQuery}&rdquo;</strong>.
           </p>
         )}
@@ -152,7 +156,7 @@ export default function BeritaPage() {
         ) : result.results.length === 0 ? (
           <div className="panel">
             {activeQuery
-              ? "Tidak ditemukan berita yang sesuai dengan kata kunci tersebut."
+              ? "Tidak ada berita yang cocok dengan kata kunci tersebut."
               : "Belum ada berita yang diterbitkan."}
           </div>
         ) : (
@@ -162,25 +166,26 @@ export default function BeritaPage() {
                 <article key={item.id} className="card">
                   <div className="card-img-wrap">
                     {item.gambar_sampul ? (
-                      <img src={item.gambar_sampul} alt={item.judul} />
+                      <img
+                        src={item.gambar_sampul}
+                        alt={item.judul}
+                        loading="lazy"
+                      />
                     ) : (
                       <div className="card-img-fallback">Berita Sekolah</div>
                     )}
                   </div>
                   <div className="card-body">
                     <div className="card-meta">
-                      <Calendar size={14} />
+                      <Calendar size={13} />
                       <span>{formatTanggal(item.tanggal_terbit)}</span>
                     </div>
                     <h2 className="card-title">
                       <Link to={`/berita/${item.slug}`}>{item.judul}</Link>
                     </h2>
-                    <p className="card-text">{item.ringkasan}</p>
-                    <Link
-                      to={`/berita/${item.slug}`}
-                      className="btn btn-outline btn-sm"
-                    >
-                      Baca Selengkapnya
+                    <p className="card-text line-clamp-2">{item.ringkasan}</p>
+                    <Link to={`/berita/${item.slug}`} className="card-more">
+                      Baca berita <ArrowRight size={14} />
                     </Link>
                   </div>
                 </article>

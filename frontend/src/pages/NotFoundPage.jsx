@@ -8,7 +8,7 @@ export default function NotFoundPage({
   backTo = "/",
   backLabel = "Kembali ke Beranda",
 }) {
-  usePageMeta(`404 — ${title}`, description);
+  usePageMeta(`404: ${title}`, description);
 
   return (
     <div className="container section">

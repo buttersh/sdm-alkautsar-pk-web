@@ -4,9 +4,9 @@
     "nama_singkat": "SDIT Muh Al-Kautsar",
     "jenis": "AUM pendidikan",
     "organisasi_induk": "PCM Kartasura / PDM Kab. Sukoharjo",
-    "tagline": "The School of Excellence — Unggul dalam IMTAK, Berprestasi dalam IPTEK, Berkarakter Islami, serta Peduli Lingkungan",
-    "tentang": "SDIT Muhammadiyah Al-Kautsar (NPSN 20310536, Akreditasi A) adalah Amal Usaha Muhammadiyah jenjang pendidikan dasar di Desa Gumpang, Kecamatan Kartasura, Kabupaten Sukoharjo, di bawah naungan Pimpinan Cabang Muhammadiyah (PCM) Kartasura dan Pimpinan Daerah Muhammadiyah (PDM) Kabupaten Sukoharjo.\n\nMelalui penerapan sistem full day school yang intensif, terpadu, dan seimbang, SDIT Muhammadiyah Al-Kautsar hadir untuk memupuk, menumbuhkan, membina, dan mengembangkan potensi anak sejak dini dengan tujuan menyiapkan generasi masa depan yang jujur, berakhlak mulia, dan profesional.\n\nPada Tahun Ajaran 2026/2027, sekolah melayani 751 peserta didik (683 siswa kelas Reguler dan 68 siswa International Class Program/ICP) yang terbagi ke dalam 28 rombongan belajar (24 kelas Reguler serta 4 kelas ICP: Kelas 1 sebanyak 1 kelas, Kelas 2 sebanyak 2 kelas, dan Kelas 3 sebanyak 1 kelas), didukung oleh 76 guru dan 16 tenaga kependidikan serta gedung milik sendiri yang representatif.",
-    "sejarah": "SDIT Muhammadiyah Al-Kautsar berdiri atas keprihatinan beberapa tokoh masyarakat di Desa Gumpang akan kebutuhan pendidikan dasar yang mengedepankan kualitas dan mampu menjawab tuntutan zaman.\n\nAtas prakarsa tokoh masyarakat Desa Gumpang, Madrasah Ibtidaiyah Muhammadiyah 6 Gumpang ditransformasikan menjadi SDIT Muhammadiyah Al-Kautsar. Gagasan ini muncul pada tahun 2002 dan terealisasi pada tahun 2003 dengan izin operasional dari Dinas Pendidikan Kabupaten Sukoharjo Nomor 420/3346 tanggal 1 Oktober 2003.\n\nDirancang secara terpadu, sekolah ini hadir sebagai pionir pendidikan dasar Islam di wilayah Kartasura untuk melahirkan generasi yang saleh, cerdas, kreatif, inovatif, mandiri, berakhlak mulia, dan peduli terhadap lingkungan.",
+    "tagline": "Sekolah Dasar Islam Terpadu unggulan di Gumpang, Kartasura yang memadukan IMTAK, IPTEK, dan karakter Islami.",
+    "tentang": "SDIT Muhammadiyah Al-Kautsar (NPSN 20310536, Akreditasi A) adalah sekolah dasar Islam terpadu di Desa Gumpang, Kecamatan Kartasura, Sukoharjo, di bawah naungan PCM Kartasura dan PDM Kabupaten Sukoharjo.\n\nDengan sistem full day school, sekolah mendampingi perkembangan akademik, ibadah, dan akhlak siswa sejak dini agar tumbuh menjadi generasi yang jujur, berakhlak mulia, dan mandiri.\n\nPada Tahun Ajaran 2026/2027, sekolah membina 751 siswa (683 Reguler dan 68 ICP) dalam 28 rombongan belajar, didampingi 76 guru dan 16 tenaga kependidikan.\n\nSumber: Brosur Resmi & Data Sekolah TA 2026/2027.",
+    "sejarah": "SDIT Muhammadiyah Al-Kautsar berawal dari gagasan tokoh masyarakat Desa Gumpang pada tahun 2002 untuk menghadirkan sekolah dasar Islam yang bermutu dan sesuai kebutuhan zaman.\n\nMadrasah Ibtidaiyah Muhammadiyah 6 Gumpang kemudian dikembangkan menjadi SDIT Muhammadiyah Al-Kautsar dan resmi beroperasi pada 2003 dengan izin Dinas Pendidikan Kabupaten Sukoharjo Nomor 420/3346 tanggal 1 Oktober 2003.\n\nSumber: sditmuhalkautsar.sch.id/sejarah-singkat/.",
     "visi": "Menyiapkan generasi yang unggul dalam keimanan dan ketakwaan (IMTAK) dan berprestasi dalam ilmu pengetahuan dan teknologi (IPTEK), serta berkarakter Islami, serta peduli terhadap lingkungan.",
     "misi": "Meningkatkan penghayatan serta pengamalan ajaran Islam.\nMelaksanakan pembelajaran dan bimbingan secara efektif, kreatif, dan inovatif dengan mengembangkan perilaku bersahabat, kerja sama, dan keteladanan.\nMenumbuhkan kreativitas siswa sekaligus bisa mengimplementasikan keilmuannya.\nMenyelenggarakan sistem pembelajaran yang komprehensif.\nMenumbuhkan dan mengembangkan pola hidup yang berkarakter Islami serta peduli terhadap lingkungan.",
     "alamat": "Jl. Cendana II RT 03/RW 03, Desa Gumpang, Kec. Kartasura, Kab. Sukoharjo, Jawa Tengah 57169",
@@ -14,11 +14,11 @@
     "email": "info@sditmuhalkautsar.sch.id",
     "jam_layanan": "Senin–Kamis: 07.00–15.30 WIB (KBM 07.00–14.00 / 15.30)\nJumat–Sabtu: 07.00–11.00 WIB\nLayanan PSB: 08.00–11.00 WIB",
     "gambar_utama": "hero-sekolah.jpg",
-    "angka_1_label": "Siswa Aktif (683 Reg · 68 ICP)",
+    "angka_1_label": "Siswa Aktif · 683 Reguler & 68 ICP",
     "angka_1_nilai": "751",
-    "angka_2_label": "Guru & Tendik (76 Guru · 16 Tendik)",
+    "angka_2_label": "SDM Sekolah · 76 Guru & 16 Tendik",
     "angka_2_nilai": "92",
-    "angka_3_label": "Rombongan Belajar (24 Reg · 4 ICP)",
+    "angka_3_label": "Rombel · 24 Reguler & 4 ICP",
     "angka_3_nilai": "28 Kelas"
   },
   "pengurus": [
@@ -179,44 +179,44 @@
   ],
   "layanan": [
     {
-      "nama": "Program Tahfidz 3 Juz, Qiro'ah & Pembiasaan Islami (Ismuba)",
-      "ringkasan": "Target hafalan 3 Juz (Juz 1, 29, dan 30), Wisuda Qur'an kelas 2, lancar baca Al-Qur'an metode Muri-Q, serta pembiasaan shalat Dhuha, dzikir pagi, dan mentoring.",
+      "nama": "Tahfidz 3 Juz, Qiro'ah & Pembiasaan Islami",
+      "ringkasan": "Target hafalan 3 Juz (1, 29, 30), Wisuda Qur'an kelas 2, metode Muri-Q, serta pembiasaan Dhuha dan dzikir pagi.",
       "deskripsi": "Program Al-Islam, Kemuhammadiyahan, dan Bahasa Arab (Ismuba) menjadi fondasi utama pendidikan karakter di SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura.\n\nPada Tahun Ajaran 2026/2027, program ini dikoordinasikan oleh Wakil Kepala Sekolah Bidang Ismuba (M. Abdurrahman, S.Pd) bersama Koordinator Tahfidz (Muh. Taufiq, S.Pd) dan Koordinator Iqro' (Aulia Rachman, S.PdI).\n\nKeunggulan Program Keislaman (sesuai Brosur Resmi Sekolah):\n- Penguasaan tahfidz 3 Juz (Juz 1, 29, dan 30) serta ekstrakurikuler Tahfidz Plus (3–5 Juz).\n- Qiro'ah: target lancar baca Al-Qur'an di kelas 2 SD dan Program Wisuda Qur'an di kelas 2.\n- Tertib Ibadah: pembiasaan shalat berjamaah didampingi ustadz/ustadzah di masjid sekolah yang luas.\n- Pembiasaan Islami harian: shalat Dhuha setiap hari, dzikir pagi, muroja'ah, mentoring, Good Habit for Good Character, ESQ, dan Penyiapan Dai Cilik.\n\nTarget Pembelajaran:\n1. Memberikan dasar akidah sesuai Al-Qur'an dan Sunnah (Al-Hadits).\n2. Kemampuan menjalankan shalat, berdzikir, dan berdoa dengan baik dan benar.\n3. Terampil membaca, menulis, dan berhitung.\n4. Peduli dan berperilaku mulia terhadap sesama.\n5. Berprestasi berdasarkan IMTAK dan IPTEK.\n6. Membentuk pribadi yang cerdas, kuat, dan sehat.\n\nSumber: Brosur Resmi SDIT Muhammadiyah Al-Kautsar & Dokumen Struktur Organisasi TA 2026/2027.",
       "gambar": "layanan-tahfidz.jpg",
       "urutan": 1
     },
     {
       "nama": "International Class Program (ICP)",
-      "ringkasan": "Kelas berwawasan global dengan lingkungan English Zone, diikuti 68 siswa dalam 4 rombel pada TA 2026/2027 (kuota PSB 40 siswa), dilengkapi program Student Exchange.",
+      "ringkasan": "Kelas bilingual dengan ruang English Zone (68 siswa, 4 rombel TA 2026/2027) dan program Student Exchange.",
       "deskripsi": "International Class Program (ICP) diselenggarakan di bawah koordinasi Wakil Kepala Sekolah Bidang Litbang (Heru Nugroho, M.Pd & Ahmad Wildan D, M.PdI), Koordinator ICP (Joko Suryanto, M.PdI), dan Koordinator Kurikulum ICP (Nurul Hidayati, M.Pd).\n\nData Kelas ICP TA 2026/2027:\n- Jumlah siswa aktif: 68 peserta didik\n- Pembagian 4 rombongan belajar: Kelas 1 ICP (1 rombel), Kelas 2 ICP (2 rombel: Ibnu Sina & Ibnu Khaldun), dan Kelas 3 ICP (1 rombel)\n- Kuota Penerimaan Siswa Baru (PSB) Kelas ICP: 40 siswa\n\nRuang belajar khusus ICP dilengkapi lingkungan berbahasa Inggris (English Zone), pendingin udara ganda (Full AC), loker individu siswa, kelas kecil dengan guru utama dan guru pendamping, serta program pengayaan wawasan global seperti Student Exchange ke Malaysia dan Singapura.\n\nSumber: Brosur Resmi PSB, Data Sekolah TA 2026/2027 & Dokumen Struktur Organisasi TA 2026/2027.",
       "gambar": "layanan-icp.jpg",
       "urutan": 2
     },
     {
-      "nama": "28 Ekstrakurikuler & Program Unggulan Siswa",
-      "ringkasan": "28 pilihan ekstrakurikuler sesuai bakat dan minat anak beserta rangkaian program karakter, literasi, outdoor learning, dan panggung bakat.",
+      "nama": "28 Ekstrakurikuler & Program Unggulan",
+      "ringkasan": "28 pilihan ekstrakurikuler minat-bakat beserta Outing Class, Field Trip, Market Day, dan pembinaan prestasi.",
       "deskripsi": "Di bawah koordinasi Wakil Kepala Sekolah Bidang Kesiswaan (Heni Daryati, M.Pd), SDIT Muhammadiyah Al-Kautsar menyelenggarakan 28 kegiatan ekstrakurikuler sesuai bakat dan minat anak (sebagaimana tercantum pada Brosur Resmi Sekolah):\n\n1. Kepanduan & Bela Diri: Hizbul Wathan (HW), Tapak Suci Putera Muhammadiyah, Taekwondo.\n2. Keagamaan & Seni Islami: Seni Baca Al-Qur'an metode Muri-Q, Tahfidz Plus (3–5 Juz), Tilawah, Pildacil, Seni Tari Islami, Khot & Kaligrafi.\n3. Akademik, Literasi & Teknologi: Club Matematika, Club IPA, Club Bahasa Inggris, Drama & Telling Story, Komputer (Multimedia Interaktif), Robotic/Mekanika, Lifeskill.\n4. Olahraga: Sepakbola, Futsal, Bola Basket, Sepatu Roda, Renang, Bulutangkis, Panahan, Tenis Meja.\n5. Seni & Musik: Paduan Suara (Alka Voice), Alka Band, Menggambar.\n\nProgram Unggulan Pendukung:\nPolisi Anak, Psikologi Home Visit, Outing Class, Field Trip, Outbound Ceria, Character Camp, Market Day, Cooking Day, Pojok Literacy, Parent Teaching Day, Dokter Kecil & Dokter Gigi Kecil, Al-Kautsar Got Talent, Ekstrakurikuler EXPO, serta santunan/asuransi kecelakaan di sekolah maupun di rumah.\n\nRekam jejak prestasi mencakup dominasi MAPSI Kecamatan Kartasura & Kab. Sukoharjo, Solo Open Sepatu Roda Nasional, Taekwondo Magelang Open, hingga Juara 1 Putra & Juara 2 Putri Jawa Pos Radar Solo Elementary Futsal Fest 2026.\n\nSumber: Brosur Resmi SDIT Muhammadiyah Al-Kautsar, sditmuhalkautsar.sch.id & Jawa Pos Radar Solo.",
       "gambar": "layanan-ekskul.jpg",
       "urutan": 3
     },
     {
-      "nama": "Fasilitas Gedung, Lab Bahasa & Komputer, Perpustakaan & UKS",
-      "ringkasan": "Gedung milik sendiri full AC, TV LED, CCTV, sound terpadu, laboratorium bahasa & komputer, masjid luas, perpustakaan, UKS, Alkamart, Kantin Sehat, Alka Pay, dan Alka Trans.",
-      "deskripsi": "SDIT Muhammadiyah Al-Kautsar menyediakan lingkungan belajar kondusif di atas gedung milik sendiri yang representatif (sesuai Brosur Resmi Sekolah & Struktur Organisasi TA 2026/2027):\n\n1. Gedung milik sendiri dan kampus yang representatif serta kondusif.\n2. Masjid yang luas sebagai sarana pembiasaan ibadah siswa di sekolah.\n3. Ruang belajar modern ber-AC penuh (Full AC), TV LED, CCTV di setiap kelas dan sudut sekolah, serta Sound Terpadu di setiap kelas.\n4. Kelas kecil yang diampu oleh guru utama dan guru pendamping.\n5. Laboratorium Bahasa dan Komputer yang representatif (dilengkapi unit PC, headphone audio, proyektor, dan interactive flat panel).\n6. Perpustakaan yang dikelola tenaga profesional (Koordinator: Aisya Dwi Safitri, A.Md, S.I).\n7. Pelayanan Alkamart, Kantin Sehat, Usaha Kesehatan Sekolah / UKS (Koordinator: Marita Putri K, A.Md), dan Bimbingan Konseling / BK (Koordinator: Vinia Hanita N, S.Psi).\n8. Program transaksi non-tunai Alka Pay, layanan transportasi Alka Trans, serta lokasi dekat dengan sarana olahraga.\n\nSumber: Brosur Resmi SDIT Muhammadiyah Al-Kautsar & Dokumentasi Langsung Lokasi Sekolah.",
+      "nama": "Fasilitas Gedung, Lab Bahasa & UKS",
+      "ringkasan": "Gedung kelas awal (gedung biru) & kelas atas (gedung abu-abu), ruang full AC, TV LED, CCTV, Lab Bahasa & Komputer, masjid, dan UKS.",
+      "deskripsi": "SDIT Muhammadiyah Al-Kautsar menyediakan lingkungan belajar kondusif dengan gedung milik sendiri yang representatif (sesuai Brosur Resmi Sekolah & Struktur Organisasi TA 2026/2027):\n\n1. Gedung milik sendiri yang terdiri dari gedung bernuansa biru untuk ruang kelas 1 dan sebagian kelas awal lainnya, serta gedung bertingkat berwarna abu-abu untuk kelas atas.\n2. Kampus representatif dan kondusif.\n3. Masjid yang luas sebagai sarana pembiasaan ibadah siswa di sekolah.\n4. Ruang belajar modern ber-AC penuh (Full AC), TV LED, CCTV di setiap kelas dan sudut sekolah, serta Sound Terpadu di setiap kelas.\n5. Kelas kecil yang diampu oleh guru utama dan guru pendamping.\n6. Laboratorium Bahasa dan Komputer (satu ruangan terpadu yang dilengkapi deretan unit PC, headphone audio, proyektor, meja instruktur, dan layar interaktif di sisi depan).\n7. Perpustakaan yang dikelola tenaga profesional (Koordinator: Aisya Dwi Safitri, A.Md, S.I).\n8. Pelayanan Alkamart, Kantin Sehat, Usaha Kesehatan Sekolah / UKS (Koordinator: Marita Putri K, A.Md), dan Bimbingan Konseling / BK (Koordinator: Vinia Hanita N, S.Psi).\n9. Program transaksi non-tunai Alka Pay, layanan transportasi Alka Trans, serta lokasi dekat dengan sarana olahraga.\n\nSumber: Brosur Resmi SDIT Muhammadiyah Al-Kautsar & Dokumentasi Langsung Lokasi Sekolah.",
       "gambar": "layanan-perpustakaan-uks-bk.jpg",
       "urutan": 4
     },
     {
-      "nama": "Studio Media Alkavidu & Multimedia Interaktif",
-      "ringkasan": "Unit produksi konten edukasi digital Alkavidu, ruang multimedia interaktif, siaran kegiatan YouTube (AL KAUTSAR JAYA), dan rujukan studi banding sekolah Muhammadiyah.",
-      "deskripsi": "Alkavidu merupakan tim media dan studio kreatif milik SDIT Muhammadiyah Al-Kautsar yang pada Tahun Ajaran 2026/2027 dikelola oleh Dara Artarini, S.IKom dan M. Imran Malik, S.PdI di bawah koordinasi Waka Ismuba.\n\nDidukung ruang laboratorium komputer/multimedia interaktif dengan layar pintar (interactive flat panel), proyektor, dan perangkat audio terpadu, tim Alkavidu memproduksi konten pembelajaran digital, mendokumentasikan kegiatan sekolah di kanal YouTube resmi AL KAUTSAR JAYA dan Instagram @jayaalkautsarku, serta menjadi rujukan studi banding tim kreatif sekolah lain (termasuk kunjungan SD Muhammadiyah Klaten Utara).\n\nSumber: Dokumen Struktur Organisasi TA 2026/2027, Brosur Resmi & sditmuhalkautsar.sch.id.",
+      "nama": "Tim Media Alkavidu & Lab Bahasa-Komputer",
+      "ringkasan": "Tim produksi konten edukasi digital Alkavidu, kanal YouTube resmi sekolah, dan dukungan Lab Bahasa & Komputer.",
+      "deskripsi": "Alkavidu merupakan tim media dan studio kreatif milik SDIT Muhammadiyah Al-Kautsar yang pada Tahun Ajaran 2026/2027 dikelola oleh Dara Artarini, S.IKom dan M. Imran Malik, S.PdI di bawah koordinasi Waka Ismuba.\n\nSelain tim media Alkavidu yang memproduksi konten pembelajaran digital dan publikasi kegiatan sekolah di kanal YouTube resmi serta media sosial sekolah, pembelajaran berbasis teknologi turut didukung oleh Laboratorium Bahasa dan Komputer yang dilengkapi layar interaktif, proyektor, serta perangkat audio komputer.\n\nTim Alkavidu juga menjadi rujukan studi banding tim kreatif sekolah Muhammadiyah lain, termasuk kunjungan dari SD Muhammadiyah Klaten Utara.\n\nSumber: Dokumen Struktur Organisasi TA 2026/2027, Brosur Resmi & sditmuhalkautsar.sch.id.",
       "gambar": "layanan-alkavidu.jpg",
       "urutan": 5
     },
     {
-      "nama": "Penerimaan Siswa Baru (PSB/PPDB) & Layanan Tata Usaha",
-      "ringkasan": "Informasi kuota PSB (Reguler 112 siswa, ICP 40 siswa), syarat pendaftaran, timeline TA 2027/2028, jadwal full day school, dan pelayanan Tata Usaha & Humas.",
-      "deskripsi": "Layanan administrasi, humas, dan penerimaan siswa baru dikelola oleh Kepala Tata Usaha (Nur Marlena, S.Kom), Seksi Hubungan Masyarakat (Muh. Safi'i, S.M), serta staf TU/Admin (Fika Wulandari, S.E dan Novita, S.E), bagian dari 16 tenaga kependidikan sekolah.\n\nKuota Penerimaan Siswa Baru (PSB — Brosur Resmi):\n- Kelas Reguler: 112 siswa\n- Kelas ICP (International Class Program): 40 siswa\n- Pelayanan pendaftaran: Pukul 08.00–11.00 WIB (pendaftaran ditutup jika kuota terpenuhi)\n\nSyarat Pendaftaran:\n1. Mengisi Formulir Pendaftaran\n2. Fotokopi Akta Kelahiran\n3. Fotokopi Kartu Keluarga\n4. Fotokopi KTP Orang Tua\n5. NISN (jika ada)\n\nTimeline Pendaftaran Tahun Ajaran 2027/2028 (Banner Resmi Sekolah):\n- Mei – 20 Agustus 2026: Batas Akhir Indent\n- 30 Agustus 2026: Observasi Anak\n- 19 September 2026: Pengumuman Hasil Observasi\n- 31 Oktober 2026: Batas Akhir Lunas DPS\n- 29 Januari 2027: Akhir Lunas Semua Biaya\n\nWaktu Pembelajaran (Full Day School):\n- Kelas 1, 2, 3: Senin–Kamis 07.00–14.00 WIB | Jumat–Sabtu 07.00–11.00 WIB\n- Kelas 4, 5, 6: Senin–Kamis 07.00–Bakda Ashar (15.30 WIB) | Jumat 07.00–Bakda Shalat Jumat | Sabtu 07.00–Bakda Shalat Dhuhur\n\nKontak Kantor Resmi:\n- Alamat: Jl. Cendana II RT 03/RW 03, Desa Gumpang, Kec. Kartasura, Kab. Sukoharjo, Jawa Tengah 57169\n- Telepon Kantor: (0271) 7652586\n- Email: info@sditmuhalkautsar.sch.id / sditalkautsar@yahoo.com\n\nSumber: Brosur Resmi PSB, Banner Pendaftaran TA 2027/2028 & Dokumen Struktur Organisasi TA 2026/2027.",
+      "nama": "Penerimaan Siswa Baru (PSB) & Tata Usaha",
+      "ringkasan": "Info kuota PSB (Reguler 112, ICP 40), syarat daftar, jadwal full day school, dan layanan administrasi TU.",
+      "deskripsi": "Layanan administrasi, humas, dan penerimaan siswa baru dikelola oleh Kepala Tata Usaha (Nur Marlena, S.Kom), Seksi Hubungan Masyarakat (Muh. Safi'i, S.M), serta staf TU/Admin (Fika Wulandari, S.E dan Novita, S.E), bagian dari 16 tenaga kependidikan sekolah.\n\nKuota Penerimaan Siswa Baru (PSB, Brosur Resmi):\n- Kelas Reguler: 112 siswa\n- Kelas ICP (International Class Program): 40 siswa\n- Pelayanan pendaftaran: Pukul 08.00–11.00 WIB (pendaftaran ditutup jika kuota terpenuhi)\n\nSyarat Pendaftaran:\n1. Mengisi Formulir Pendaftaran\n2. Fotokopi Akta Kelahiran\n3. Fotokopi Kartu Keluarga\n4. Fotokopi KTP Orang Tua\n5. NISN (jika ada)\n\nTimeline Pendaftaran Tahun Ajaran 2027/2028 (Banner Resmi Sekolah):\n- Mei – 20 Agustus 2026: Batas Akhir Indent\n- 30 Agustus 2026: Observasi Anak\n- 19 September 2026: Pengumuman Hasil Observasi\n- 31 Oktober 2026: Batas Akhir Lunas DPS\n- 29 Januari 2027: Akhir Lunas Semua Biaya\n\nWaktu Pembelajaran (Full Day School):\n- Kelas 1, 2, 3: Senin–Kamis 07.00–14.00 WIB | Jumat–Sabtu 07.00–11.00 WIB\n- Kelas 4, 5, 6: Senin–Kamis 07.00–Bakda Ashar (15.30 WIB) | Jumat 07.00–Bakda Shalat Jumat | Sabtu 07.00–Bakda Shalat Dhuhur\n\nKontak Kantor Resmi:\n- Alamat: Jl. Cendana II RT 03/RW 03, Desa Gumpang, Kec. Kartasura, Kab. Sukoharjo, Jawa Tengah 57169\n- Telepon Kantor: (0271) 7652586\n- Email: info@sditmuhalkautsar.sch.id / sditalkautsar@yahoo.com\n\nSumber: Brosur Resmi PSB, Banner Pendaftaran TA 2027/2028 & Dokumen Struktur Organisasi TA 2026/2027.",
       "gambar": "layanan-ppdb-tu.jpg",
       "urutan": 6
     }
@@ -315,80 +315,80 @@
     {
       "nama_kegiatan": "Batas Akhir Pelunasan Semua Biaya PSB TA 2027/2028",
       "waktu_mulai": "2027-01-29T08:00:00+07:00",
-      "tempat": "Kantor Tata Usaha SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura",
-      "keterangan": "Tahap akhir pelunasan biaya Penerimaan Siswa Baru (PSB) Tahun Ajaran 2027/2028 (dilayani pukul 08.00–11.00 WIB). Sumber: Banner Resmi Pendaftaran TA 2027/2028 di Gedung Sekolah."
+      "tempat": "Kantor TU SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura",
+      "keterangan": "Tahap akhir pelunasan biaya PSB TA 2027/2028 (pukul 08.00–11.00 WIB).\n\nSumber: Banner Resmi PSB TA 2027/2028."
     },
     {
       "nama_kegiatan": "Outbound Semester 2 TA 2026/2027",
       "waktu_mulai": "2027-02-13T07:30:00+07:00",
       "tempat": "Area Outbound (Menyesuaikan Edaran Sekolah)",
-      "keterangan": "Agenda kegiatan Semester 2 TA 2026/2027 yang akan dilaksanakan sekolah; tanggal pelaksanaan rinci mengikuti pengumuman resmi sekolah. Sumber: Data Agenda Sekolah TA 2026/2027."
+      "keterangan": "Kegiatan luar ruang Semester 2 TA 2026/2027; tanggal rinci mengikuti edaran resmi sekolah.\n\nSumber: Data Agenda Sekolah TA 2026/2027."
     },
     {
       "nama_kegiatan": "Baitul Arqam TA 2026/2027",
       "waktu_mulai": "2027-03-12T08:00:00+07:00",
       "tempat": "SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura",
-      "keterangan": "Kegiatan pembinaan keislaman dan kaderisasi karakter Muhammadiyah pada Semester 2 TA 2026/2027; tanggal pelaksanaan rinci mengikuti pengumuman resmi sekolah. Sumber: Data Agenda Sekolah TA 2026/2027."
+      "keterangan": "Pembinaan keislaman dan karakter Muhammadiyah Semester 2 TA 2026/2027; tanggal mengikuti jadwal sekolah.\n\nSumber: Data Agenda Sekolah TA 2026/2027."
     },
     {
       "nama_kegiatan": "Market Day TA 2026/2027",
       "waktu_mulai": "2027-04-17T08:00:00+07:00",
       "tempat": "Halaman SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura",
-      "keterangan": "Kegiatan edukasi kewirausahaan, kemandirian, dan kreativitas siswa pada Semester 2 TA 2026/2027; tanggal pelaksanaan rinci mengikuti pengumuman resmi sekolah. Sumber: Data Agenda Sekolah TA 2026/2027."
+      "keterangan": "Latihan kewirausahaan dan kreativitas siswa Semester 2 TA 2026/2027; tanggal mengikuti edaran sekolah.\n\nSumber: Data Agenda Sekolah TA 2026/2027."
     },
     {
       "nama_kegiatan": "Wisuda Bergilir (Kelas 3, 4, dan 5) TA 2026/2027",
       "waktu_mulai": "2027-05-22T08:00:00+07:00",
       "tempat": "Hall Utama SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura",
-      "keterangan": "Agenda wisuda capaian secara bergilir mulai dari kelas 3, 4, dan 5 pada Semester 2 TA 2026/2027; tanggal pelaksanaan rinci mengikuti pengumuman resmi sekolah. Sumber: Data Agenda Sekolah TA 2026/2027."
+      "keterangan": "Wisuda capaian siswa secara bergilir mulai kelas 3, 4, dan 5; tanggal rinci mengikuti jadwal sekolah.\n\nSumber: Data Agenda Sekolah TA 2026/2027."
     },
     {
-      "nama_kegiatan": "Mentoring Wisuda Kelas 3 (Semester 1 TA 2026/2027)",
+      "nama_kegiatan": "Mentoring Wisuda Kelas 3 (Semester 1)",
       "waktu_mulai": "2026-12-12T08:00:00+07:00",
       "tempat": "SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura",
-      "keterangan": "Agenda pendampingan persiapan wisuda siswa kelas 3 yang telah terlaksana pada Semester 1 TA 2026/2027 (tanggal rinci mengacu arsip sekolah). Sumber: Data Agenda Sekolah TA 2026/2027."
+      "keterangan": "Pendampingan persiapan wisuda kelas 3 pada Semester 1 TA 2026/2027.\n\nSumber: Data Agenda Sekolah TA 2026/2027."
     },
     {
-      "nama_kegiatan": "Outbound Ceria dan Class Meeting (Semester 1 TA 2026/2027)",
+      "nama_kegiatan": "Outbound Ceria & Class Meeting (Semester 1)",
       "waktu_mulai": "2026-12-10T07:30:00+07:00",
-      "tempat": "SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura & Area Outbound",
-      "keterangan": "Kegiatan outbound ceria dan class meeting yang telah terlaksana pada Semester 1 TA 2026/2027 (tanggal rinci mengacu arsip sekolah). Sumber: Data Agenda Sekolah TA 2026/2027."
+      "tempat": "SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura",
+      "keterangan": "Rangkaian outbound ceria dan class meeting penutup Semester 1 TA 2026/2027.\n\nSumber: Data Agenda Sekolah TA 2026/2027."
     },
     {
-      "nama_kegiatan": "Field Trip (Semester 1 TA 2026/2027)",
+      "nama_kegiatan": "Field Trip Semester 1 TA 2026/2027",
       "waktu_mulai": "2026-11-14T07:30:00+07:00",
-      "tempat": "Lokasi Kunjungan Edukatif Field Trip",
-      "keterangan": "Kegiatan field trip siswa yang telah terlaksana pada Semester 1 TA 2026/2027 (tanggal rinci mengacu arsip sekolah). Sumber: Data Agenda Sekolah TA 2026/2027."
+      "tempat": "Lokasi Kunjungan Edukatif",
+      "keterangan": "Kunjungan edukatif siswa pada Semester 1 TA 2026/2027.\n\nSumber: Data Agenda Sekolah TA 2026/2027."
     },
     {
       "nama_kegiatan": "Batas Akhir Lunas DPS PSB TA 2027/2028",
       "waktu_mulai": "2026-10-31T08:00:00+07:00",
       "tempat": "SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura",
-      "keterangan": "Tahap pelunasan DPS bagi calon peserta didik baru hasil observasi PSB TA 2027/2028. Sumber: Banner Resmi Pendaftaran TA 2027/2028."
+      "keterangan": "Pelunasan DPS calon siswa baru hasil observasi PSB TA 2027/2028.\n\nSumber: Banner Resmi PSB TA 2027/2028."
     },
     {
-      "nama_kegiatan": "Outing Class (Semester 1 TA 2026/2027)",
+      "nama_kegiatan": "Outing Class Semester 1 TA 2026/2027",
       "waktu_mulai": "2026-10-17T07:30:00+07:00",
-      "tempat": "Lokasi Pembelajaran Luar Kelas (Outing Class)",
-      "keterangan": "Kegiatan pembelajaran luar kelas (outing class) yang telah terlaksana pada Semester 1 TA 2026/2027 (tanggal rinci mengacu arsip sekolah). Sumber: Data Agenda Sekolah TA 2026/2027."
+      "tempat": "Lokasi Outing Class",
+      "keterangan": "Pembelajaran luar kelas siswa pada Semester 1 TA 2026/2027.\n\nSumber: Data Agenda Sekolah TA 2026/2027."
     },
     {
       "nama_kegiatan": "Observasi Anak & Pengumuman PSB TA 2027/2028",
       "waktu_mulai": "2026-08-30T08:00:00+07:00",
       "tempat": "SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura",
-      "keterangan": "Pelaksanaan observasi calon peserta didik baru TA 2027/2028 (30 Agustus 2026) dilanjutkan pengumuman hasil observasi pada 19 September 2026. Sumber: Banner Resmi Pendaftaran TA 2027/2028."
+      "keterangan": "Observasi calon siswa baru (30 Agustus 2026) dan pengumuman hasil (19 September 2026).\n\nSumber: Banner Resmi PSB TA 2027/2028."
     },
     {
       "nama_kegiatan": "Jawa Pos Radar Solo Elementary Futsal Fest 2026",
       "waktu_mulai": "2026-08-22T08:00:00+07:00",
-      "tempat": "Futsal Center Singopuran, Kartasura, Sukoharjo",
-      "keterangan": "Tim Futsal Putra SDIT Muhammadiyah Al-Kautsar meraih Juara 1 (5-0 vs MIN 9 Sragen) dan Tim Putri meraih Juara 2. Sumber: Jawa Pos Radar Solo."
+      "tempat": "Futsal Center Singopuran, Kartasura",
+      "keterangan": "Tim Futsal Putra meraih Juara 1 (5-0 vs MIN 9 Sragen) dan Tim Putri meraih Juara 2.\n\nSumber: Jawa Pos Radar Solo."
     },
     {
       "nama_kegiatan": "Kunjungan Studi Banding SD Muhammadiyah Klaten Utara",
       "waktu_mulai": "2021-02-10T08:00:00+07:00",
       "tempat": "Studio Alkavidu, SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura",
-      "keterangan": "Diskusi pengelolaan tim kreatif media pembelajaran, pembelajaran daring, dan penerimaan siswa baru. Sumber: sditmuhalkautsar.sch.id."
+      "keterangan": "Silaturahim dan diskusi pengelolaan media pembelajaran Studio Alkavidu.\n\nSumber: sditmuhalkautsar.sch.id."
     }
   ],
   "tautan": [

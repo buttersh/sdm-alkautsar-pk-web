@@ -15,7 +15,7 @@ export default function LayananPage() {
 
   usePageMeta(
     "Program & Layanan",
-    "Daftar program unggulan, tahfidz, ICP, ekstrakurikuler, dan layanan pendidikan SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
+    "Program unggulan, ekstrakurikuler, fasilitas, dan layanan SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
   );
 
   useEffect(() => {
@@ -53,9 +53,7 @@ export default function LayananPage() {
         <div className="container">
           <h1>Program &amp; Layanan</h1>
           <p>
-            Berbagai layanan pendidikan, pembinaan keislaman, ekstrakurikuler,
-            dan pengembangan potensi peserta didik di SDIT Muhammadiyah
-            Al-Kautsar Gumpang Kartasura.
+            Program pendidikan, ekstrakurikuler, fasilitas, dan layanan sekolah.
           </p>
         </div>
       </section>
@@ -73,21 +71,18 @@ export default function LayananPage() {
               <article key={item.id} className="card">
                 <div className="card-img-wrap">
                   {item.gambar ? (
-                    <img src={item.gambar} alt={item.nama} />
+                    <img src={item.gambar} alt={item.nama} loading="lazy" />
                   ) : (
-                    <div className="card-img-fallback">Program Unggulan</div>
+                    <div className="card-img-fallback">Program Sekolah</div>
                   )}
                 </div>
                 <div className="card-body">
                   <h2 className="card-title">
                     <Link to={`/layanan/${item.slug}`}>{item.nama}</Link>
                   </h2>
-                  <p className="card-text">{item.ringkasan}</p>
-                  <Link
-                    to={`/layanan/${item.slug}`}
-                    className="btn btn-primary btn-sm"
-                  >
-                    Lihat Detail <ArrowRight size={14} />
+                  <p className="card-text line-clamp-2">{item.ringkasan}</p>
+                  <Link to={`/layanan/${item.slug}`} className="card-more">
+                    Lihat detail <ArrowRight size={14} />
                   </Link>
                 </div>
               </article>

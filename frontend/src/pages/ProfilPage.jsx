@@ -4,6 +4,8 @@ import {
   Building2,
   CalendarCheck,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Download,
   FileText,
@@ -12,95 +14,94 @@ import {
 import { apiFetch } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { ErrorState, LoadingState } from "../components/StatusBox";
+import RichProse from "../components/RichProse";
 
-// Target Pembelajaran, Jadwal, dan Fasilitas dari Brosur Resmi SDIT Muhammadiyah Al-Kautsar
 const TARGET_PEMBELAJARAN = [
-  "Memberikan dasar akidah sesuai Al-Qur'an dan Sunnah (Al-Hadits).",
-  "Kemampuan menjalankan shalat, berdzikir, dan berdoa dengan baik dan benar.",
+  "Dasar akidah sesuai Al-Qur'an dan Sunnah (Al-Hadits).",
+  "Terbiasa shalat, berdzikir, dan berdoa dengan baik dan benar.",
   "Terampil membaca, menulis, dan berhitung.",
   "Peduli dan berperilaku mulia terhadap sesama.",
   "Berprestasi berdasarkan IMTAK dan IPTEK.",
-  "Membentuk pribadi yang cerdas, kuat, dan sehat.",
+  "Pribadi yang cerdas, kuat, dan sehat.",
 ];
 
 const FASILITAS_SEKOLAH = [
   "Gedung milik sendiri",
-  "Kampus representatif dan kondusif",
-  "Masjid yang luas sebagai sarana ibadah siswa di sekolah",
-  "Ruang belajar memadai dilengkapi AC, TV LED, dan CCTV",
-  "Sound Terpadu di setiap kelas",
-  "Kelas kecil diampu oleh guru utama dan guru pendamping",
-  "Dekat dengan sarana olahraga",
-  "Perpustakaan yang dikelola oleh tenaga profesional",
-  "Pelayanan Alkamart, Kantin Sehat, dan UKS",
-  "Program transaksi Alka Pay dan layanan Alka Trans",
-  "Laboratorium Bahasa & Komputer yang representatif",
+  "Kampus representatif & kondusif",
+  "Masjid luas",
+  "Ruang kelas Full AC, TV LED & CCTV",
+  "Sound terpadu tiap kelas",
+  "Guru utama & pendamping",
+  "Dekat sarana olahraga",
+  "Perpustakaan",
+  "Alkamart, Kantin Sehat & UKS",
+  "Alka Pay & Alka Trans",
+  "Lab Bahasa & Komputer",
 ];
 
 const GALERI_GEDUNG = [
   {
     src: "/fasilitas/gedung-utama.jpg",
-    judul: "Gedung Utama Sekolah",
-    ket: "Tampak depan gedung bertingkat milik sendiri di Jl. Cendana II Gumpang, Kartasura.",
+    judul: "Gedung Kelas Atas (Gedung Abu-Abu)",
+    ket: "Gedung bertingkat berwarna abu-abu untuk ruang belajar kelas atas di Jl. Cendana II Gumpang, Kartasura.",
   },
   {
     src: "/fasilitas/papan-nama-sekolah.jpg",
-    judul: "Fasad & Papan Nama Sekolah",
-    ket: "Identitas utama SDIT Muhammadiyah Al-Kautsar — The School of Champion.",
+    judul: "Gedung Kelas Awal (Gedung Biru)",
+    ket: "Gedung terpisah bernuansa biru untuk ruang belajar kelas 1 dan sebagian kelas awal lainnya.",
   },
   {
     src: "/fasilitas/kelas-icp-utama.jpg",
-    judul: "Ruang Kelas International Class Program (ICP)",
-    ket: "Ruang belajar ICP ber-AC dilengkapi meja ergonomis dan loker individu siswa.",
-  },
-  {
-    src: "/fasilitas/kelas-icp-english-zone.jpg",
-    judul: "Kelas ICP — Area English Zone",
-    ket: "Lingkungan pembiasaan bahasa Inggris dengan pendingin udara ganda.",
+    judul: "Ruang Kelas ICP",
+    ket: "Ber-AC, meja modern, dan loker siswa.",
   },
   {
     src: "/fasilitas/kelas-reguler-depan.jpg",
-    judul: "Ruang Kelas Reguler (Tampak Depan)",
-    ket: "Dilengkapi TV LED, AC, papan tulis lebar, dan sound terpadu di setiap kelas.",
-  },
-  {
-    src: "/fasilitas/kelas-reguler-ruang.jpg",
-    judul: "Ruang Kelas Reguler (Area Belajar)",
-    ket: "Ruang kelas luas, terang, dan nyaman dengan meja-kursi siswa modern.",
+    judul: "Ruang Kelas Reguler",
+    ket: "Dilengkapi AC, TV LED, dan sound terpadu.",
   },
   {
     src: "/fasilitas/lab-bahasa-komputer-1.jpg",
-    judul: "Laboratorium Bahasa & Komputer",
-    ket: "Deretan unit komputer lengkap dengan perangkat headphone audio dan proyektor.",
+    judul: "Lab Bahasa & Komputer",
+    ket: "Deretan komputer dengan headphone audio untuk praktik bahasa dan TIK.",
   },
   {
     src: "/fasilitas/lab-bahasa-komputer-2.jpg",
-    judul: "Ruang Multimedia Interaktif",
-    ket: "Dilengkapi layar pintar (interactive flat panel) dan perangkat multimedia pembelajaran.",
+    judul: "Lab Bahasa & Komputer (Tampak Depan)",
+    ket: "Sisi depan ruangan yang sama, dilengkapi layar interaktif, proyektor, dan meja instruktur.",
+  },
+  {
+    src: "/fasilitas/kelas-icp-english-zone.jpg",
+    judul: "Kelas ICP (English Zone)",
+    ket: "Area pembiasaan bahasa Inggris di ruang kelas ICP.",
+  },
+  {
+    src: "/fasilitas/kelas-reguler-ruang.jpg",
+    judul: "Area Belajar Kelas Reguler",
+    ket: "Ruang terang dengan kursi meja ergonomis.",
   },
   {
     src: "/fasilitas/koridor-gedung-icp.jpg",
-    judul: "Koridor Gedung Kelas ICP",
-    ket: "Selasar bersih dan lapang yang menghubungkan ruang kelas 1–2 ICP (Ibnu Sina).",
+    judul: "Koridor Gedung ICP",
+    ket: "Akses kelas 1 dan 2 ICP (Ibnu Sina).",
   },
   {
     src: "/fasilitas/kelas-2-icp-ibnu-khaldun.jpg",
-    judul: "Ruang Kelas 2 ICP B — Ibnu Khaldun",
-    ket: "Dilengkapi kamera CCTV, speaker kelas, rak sepatu rapi, dan media doa harian.",
+    judul: "Kelas 2 ICP B (Ibnu Khaldun)",
+    ket: "Dilengkapi CCTV, speaker, dan media doa harian.",
   },
   {
     src: "/fasilitas/koridor-kelas-zubair-5a.jpg",
-    judul: "Koridor Kelas Atas — Zubair 5A",
-    ket: "Akses kelas bertingkat yang bersih dengan pencahayaan alami maksimal.",
+    judul: "Koridor Kelas Zubair 5A",
+    ket: "Selasar lantai atas dengan pencahayaan alami.",
   },
   {
     src: "/fasilitas/kelas-zaid-bin-tsabit-5d.jpg",
-    judul: "Ruang Kelas Zaid bin Tsabit 5D",
-    ket: "Penamaan kelas bernuansa teladan sahabat Nabi, dilengkapi AC dan jendela lebar.",
+    judul: "Kelas Zaid bin Tsabit 5D",
+    ket: "Penamaan kelas bernuansa sahabat Nabi.",
   },
 ];
 
-// Ringkasan Dewan Guru (24 Wali Kelas Reguler) & Karyawan dari Dokumen Struktur Organisasi TA 2026/2027
 const WALI_KELAS_2627 = [
   { kelas: "1A", nama: "Galih Desta P, S.Pd" },
   { kelas: "1B", nama: "Atok Syaifudin, S.Pd" },
@@ -129,14 +130,8 @@ const WALI_KELAS_2627 = [
 ];
 
 const KARYAWAN_2627 = [
-  {
-    unit: "BUMA",
-    anggota: ["Adzan Nurrohman", "Sri Wahyuni", "Purwanti"],
-  },
-  {
-    unit: "Keamanan",
-    anggota: ["Tri Tunggal", "Sunarto", "Sri Lestari"],
-  },
+  { unit: "BUMA", anggota: ["Adzan Nurrohman", "Sri Wahyuni", "Purwanti"] },
+  { unit: "Keamanan", anggota: ["Tri Tunggal", "Sunarto", "Sri Lestari"] },
   {
     unit: "Kebersihan",
     anggota: ["Daliman", "Wargito", "Purwoko", "Minarno", "Bambang Triatmojo"],
@@ -153,6 +148,9 @@ function getInitials(fullName = "") {
 
 export default function ProfilPage() {
   const [reloadKey, setReloadKey] = useState(0);
+  const [showAllPhotos, setShowAllPhotos] = useState(false);
+  const [showAllPengurus, setShowAllPengurus] = useState(false);
+  const [orgTab, setOrgTab] = useState("pengurus");
   const [state, setState] = useState({
     loading: true,
     error: "",
@@ -162,7 +160,7 @@ export default function ProfilPage() {
 
   usePageMeta(
     "Profil Sekolah",
-    "Tentang, sejarah, visi, misi, fasilitas gedung, struktur organisasi 2026/2027, dan jajaran pimpinan SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
+    "Identitas, sejarah, visi, misi, fasilitas, dan kepengurusan SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
   );
 
   useEffect(() => {
@@ -196,6 +194,10 @@ export default function ProfilPage() {
   }
 
   const { loading, error, profil, pengurus } = state;
+  const visiblePhotos = showAllPhotos
+    ? GALERI_GEDUNG
+    : GALERI_GEDUNG.slice(0, 6);
+  const visiblePengurus = showAllPengurus ? pengurus : pengurus.slice(0, 9);
 
   return (
     <>
@@ -203,8 +205,7 @@ export default function ProfilPage() {
         <div className="container">
           <h1>Profil Sekolah</h1>
           <p>
-            Mengenal lebih dekat identitas, sejarah, visi, misi, fasilitas
-            gedung, serta jajaran pimpinan{" "}
+            Identitas, sejarah berdiri, visi misi, fasilitas, dan kepengurusan{" "}
             {profil?.nama || "SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura"}.
           </p>
         </div>
@@ -216,31 +217,31 @@ export default function ProfilPage() {
         ) : error ? (
           <ErrorState message={error} onRetry={handleRetry} />
         ) : (
-          <div style={{ display: "grid", gap: "2rem" }}>
+          <div style={{ display: "grid", gap: "1.75rem" }}>
             <section className="identity-strip">
               <div className="identity-item">
-                <Building2 size={20} />
+                <Building2 size={18} />
                 <div>
                   <span className="identity-label">NPSN</span>
                   <strong>20310536</strong>
                 </div>
               </div>
               <div className="identity-item">
-                <Award size={20} />
+                <Award size={18} />
                 <div>
                   <span className="identity-label">Akreditasi</span>
                   <strong>A (Swasta)</strong>
                 </div>
               </div>
               <div className="identity-item">
-                <CalendarCheck size={20} />
+                <CalendarCheck size={18} />
                 <div>
-                  <span className="identity-label">Izin Operasional</span>
-                  <strong>1 Oktober 2003 (No. 420/3346)</strong>
+                  <span className="identity-label">Berdiri</span>
+                  <strong>1 Oktober 2003</strong>
                 </div>
               </div>
               <div className="identity-item">
-                <Users size={20} />
+                <Users size={18} />
                 <div>
                   <span className="identity-label">Naungan</span>
                   <strong>{profil?.organisasi_induk || "PCM Kartasura"}</strong>
@@ -248,56 +249,34 @@ export default function ProfilPage() {
               </div>
             </section>
 
-            <section className="panel">
-              <h2>Tentang Sekolah</h2>
-              <p className="prose">{profil?.tentang}</p>
-              <div className="school-stats-detail">
-                <div className="school-stat-pill">
-                  <span className="identity-label">
-                    Peserta Didik (TA 2026/2027)
-                  </span>
-                  <strong>751 Siswa</strong>
-                  <small>Reguler 683 · ICP 68</small>
-                </div>
-                <div className="school-stat-pill">
-                  <span className="identity-label">
-                    Pembagian Kelas (28 Rombel)
-                  </span>
-                  <strong>24 Reguler + 4 ICP</strong>
-                  <small>
-                    Reguler 4×6 kelas · ICP: Kls 1 (1), Kls 2 (2), Kls 3 (1)
-                  </small>
-                </div>
-                <div className="school-stat-pill">
-                  <span className="identity-label">Pendidik &amp; Tendik</span>
-                  <strong>92 Personel</strong>
-                  <small>76 Guru · 16 Tenaga Kependidikan</small>
-                </div>
-              </div>
-            </section>
+            <div className="card-grid-2">
+              <section className="panel">
+                <h2>Tentang Sekolah</h2>
+                <RichProse text={profil?.tentang} />
+              </section>
 
-            <section className="panel">
-              <h2>Sejarah Singkat</h2>
-              <p className="prose">{profil?.sejarah}</p>
-            </section>
+              <section className="panel">
+                <h2>Sejarah Singkat</h2>
+                <RichProse text={profil?.sejarah} />
+              </section>
+            </div>
 
             <div className="card-grid-2">
               <section className="panel">
                 <h2>Visi &amp; Tujuan</h2>
                 <p className="prose">{profil?.visi}</p>
-                <hr
+                <p
                   style={{
-                    border: 0,
-                    borderTop: "1px solid var(--border)",
-                    margin: "1.15rem 0",
+                    margin: "0.9rem 0 0",
+                    color: "var(--text-muted)",
+                    fontSize: "0.92rem",
                   }}
-                />
-                <h3 style={{ fontSize: "1.02rem", marginBottom: "0.35rem" }}>
-                  Tujuan Sekolah
-                </h3>
-                <p style={{ margin: 0, color: "var(--text-muted)" }}>
-                  Menyiapkan generasi masa depan yang jujur, berakhlak mulia,
-                  dan profesional.
+                >
+                  <strong>Tujuan:</strong> Menyiapkan generasi masa depan yang
+                  jujur, berakhlak mulia, dan profesional.
+                </p>
+                <p className="source-wm">
+                  Sumber: Brosur Resmi SDIT Muhammadiyah Al-Kautsar.
                 </p>
               </section>
 
@@ -321,11 +300,14 @@ export default function ProfilPage() {
                 <ul className="check-list">
                   {TARGET_PEMBELAJARAN.map((item) => (
                     <li key={item}>
-                      <CheckCircle2 size={17} />
+                      <CheckCircle2 size={16} />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
+                <p className="source-wm">
+                  Sumber: Brosur Resmi SDIT Muhammadiyah Al-Kautsar.
+                </p>
               </section>
 
               <section className="panel">
@@ -333,78 +315,64 @@ export default function ProfilPage() {
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    gap: "0.5rem",
-                    marginBottom: "0.85rem",
+                    gap: "0.45rem",
+                    marginBottom: "0.75rem",
                   }}
                 >
-                  <Clock size={20} style={{ color: "var(--primary)" }} />
-                  <h2 style={{ marginBottom: 0 }}>
-                    Waktu Pembelajaran (Full Day School)
-                  </h2>
+                  <Clock size={18} style={{ color: "var(--primary)" }} />
+                  <h2 style={{ marginBottom: 0 }}>Waktu Pembelajaran</h2>
                 </div>
                 <div className="schedule-grid">
                   <div className="schedule-card">
-                    <h3>Kelas 1, 2, dan 3</h3>
+                    <h3>Kelas 1–3</h3>
                     <ul>
-                      <li>
-                        <strong>Senin–Kamis:</strong> 07.00–14.00 WIB
-                      </li>
-                      <li>
-                        <strong>Jumat–Sabtu:</strong> 07.00–11.00 WIB
-                      </li>
+                      <li>Senin–Kamis: 07.00–14.00 WIB</li>
+                      <li>Jumat–Sabtu: 07.00–11.00 WIB</li>
                     </ul>
                   </div>
                   <div className="schedule-card">
-                    <h3>Kelas 4, 5, dan 6</h3>
+                    <h3>Kelas 4–6</h3>
                     <ul>
-                      <li>
-                        <strong>Senin–Kamis:</strong> 07.00–Bakda Ashar (15.30
-                        WIB)
-                      </li>
-                      <li>
-                        <strong>Jumat:</strong> 07.00–Bakda Shalat Jumat
-                      </li>
-                      <li>
-                        <strong>Sabtu:</strong> 07.00–Bakda Shalat Dhuhur
-                      </li>
+                      <li>Senin–Kamis: 07.00–Bakda Ashar</li>
+                      <li>Jumat: 07.00–Bakda Jumat</li>
+                      <li>Sabtu: 07.00–Bakda Dhuhur</li>
                     </ul>
                   </div>
                 </div>
                 <p
                   style={{
-                    margin: "0.9rem 0 0",
-                    fontSize: "0.86rem",
+                    margin: "0.75rem 0 0",
+                    fontSize: "0.85rem",
                     color: "var(--text-muted)",
                   }}
                 >
-                  Pelayanan Pendaftaran Siswa Baru (PSB): Pukul 08.00–11.00 WIB.
+                  Rombel TA 2026/2027: 24 kelas Reguler (4×6) &amp; 4 kelas ICP
+                  (Kls 1: 1, Kls 2: 2, Kls 3: 1).
+                </p>
+                <p className="source-wm">
+                  Sumber: Brosur Resmi &amp; Data Sekolah TA 2026/2027.
                 </p>
               </section>
             </div>
 
             <section className="panel">
-              <div className="section-head" style={{ marginBottom: "1.25rem" }}>
+              <div className="section-head" style={{ marginBottom: "1rem" }}>
                 <div>
-                  <h2>Gedung &amp; Fasilitas Sekolah</h2>
-                  <p>
-                    11 fasilitas utama sesuai brosur resmi beserta dokumentasi
-                    langsung gedung, ruang kelas Reguler &amp; ICP, dan
-                    laboratorium sekolah.
-                  </p>
+                  <h2>Gedung &amp; Fasilitas</h2>
+                  <p>Sarana belajar utama di lingkungan sekolah.</p>
                 </div>
               </div>
 
-              <ul className="facility-list">
+              <div className="facility-tags">
                 {FASILITAS_SEKOLAH.map((fas) => (
-                  <li key={fas}>
-                    <CheckCircle2 size={16} />
-                    <span>{fas}</span>
-                  </li>
+                  <span key={fas} className="facility-tag">
+                    {fas}
+                  </span>
                 ))}
-              </ul>
+              </div>
 
               <div className="facility-gallery">
-                {GALERI_GEDUNG.map((foto) => (
+                {visiblePhotos.map((foto) => (
                   <figure key={foto.src} className="facility-card">
                     <div className="card-img-wrap">
                       <img src={foto.src} alt={foto.judul} loading="lazy" />
@@ -416,132 +384,195 @@ export default function ProfilPage() {
                   </figure>
                 ))}
               </div>
-            </section>
 
-            <section>
-              <div className="section-head">
-                <div>
-                  <h2>Pimpinan &amp; Pengurus Struktural</h2>
-                  <p>
-                    Susunan pimpinan, wakil kepala sekolah, koordinator bidang,
-                    dan staf tata usaha Tahun Ajaran 2026/2027 (berdasarkan
-                    dokumen Struktur Organisasi resmi).
-                  </p>
-                </div>
+              <div style={{ marginTop: "1.1rem", textAlign: "center" }}>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => setShowAllPhotos((prev) => !prev)}
+                >
+                  {showAllPhotos ? (
+                    <>
+                      Tampilkan lebih ringkas <ChevronUp size={15} />
+                    </>
+                  ) : (
+                    <>
+                      Lihat semua foto ({GALERI_GEDUNG.length}){" "}
+                      <ChevronDown size={15} />
+                    </>
+                  )}
+                </button>
               </div>
-
-              {pengurus.length === 0 ? (
-                <div className="panel">Data pengurus belum tersedia.</div>
-              ) : (
-                <div className="pengurus-grid">
-                  {pengurus.map((orang) => (
-                    <article key={orang.id} className="pengurus-card">
-                      <div className="pengurus-avatar-wrap">
-                        {orang.foto ? (
-                          <img
-                            src={orang.foto}
-                            alt={orang.nama}
-                            className="pengurus-photo"
-                          />
-                        ) : (
-                          <div
-                            className="pengurus-initials"
-                            aria-hidden="true"
-                          >
-                            {getInitials(orang.nama)}
-                          </div>
-                        )}
-                      </div>
-                      <div className="pengurus-info">
-                        <h3>{orang.nama}</h3>
-                        <p className="pengurus-role">{orang.jabatan}</p>
-                        {orang.periode && (
-                          <span className="badge badge-draf">
-                            Periode {orang.periode}
-                          </span>
-                        )}
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              )}
+              <p className="source-wm">
+                Sumber: Dokumentasi lokasi sekolah (tanpa wajah siswa) &amp;
+                Brosur Resmi.
+              </p>
             </section>
 
             <section className="panel">
-              <div className="section-head" style={{ marginBottom: "1rem" }}>
+              <div className="section-head" style={{ marginBottom: "0.85rem" }}>
                 <div>
-                  <h2>Dewan Guru (24 Wali Kelas Reguler 1A–6D) &amp; Karyawan</h2>
-                  <p>
-                    Daftar 24 wali kelas reguler (dari total 28 rombongan
-                    belajar bersama 4 kelas ICP: Kelas 1 = 1, Kelas 2 = 2, Kelas
-                    3 = 1) serta karyawan penunjang (BUMA, Keamanan, Kebersihan)
-                    sesuai bagan Struktur Organisasi Tahun Ajaran 2026/2027.
-                  </p>
-                </div>
-              </div>
-
-              <div className="rombel-grid">
-                {WALI_KELAS_2627.map((item) => (
-                  <div key={item.kelas} className="rombel-item">
-                    <span className="badge badge-terbit">
-                      Kelas {item.kelas}
-                    </span>
-                    <span>{item.nama}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="karyawan-grid">
-                {KARYAWAN_2627.map((grup) => (
-                  <div key={grup.unit} className="karyawan-box">
-                    <h3>{grup.unit}</h3>
-                    <ol>
-                      {grup.anggota.map((nama) => (
-                        <li key={nama}>{nama}</li>
-                      ))}
-                    </ol>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="panel organization-document">
-              <div className="section-head">
-                <div>
-                  <h2>Dokumen Bagan Struktur Organisasi 2026/2027</h2>
-                  <p>
-                    Bagan resmi struktur organisasi SDIT Muhammadiyah
-                    Al-Kautsar Tahun Ajaran 2026/2027 di bawah PCM Kartasura dan
-                    BPH.
-                  </p>
+                  <h2>Kepengurusan &amp; Struktur Organisasi</h2>
+                  <p>Susunan Tahun Ajaran 2026/2027 di bawah PCM Kartasura.</p>
                 </div>
                 <a
-                  className="btn btn-primary"
+                  className="btn btn-outline btn-sm"
                   href="/struktur-organisasi-2026-2027.pdf"
                   download="Struktur-Organisasi-SDIT-Al-Kautsar-2026-2027.pdf"
                 >
-                  <Download size={18} />
-                  Unduh PDF
+                  <Download size={15} /> Unduh PDF
                 </a>
               </div>
 
-              <div className="organization-document-preview">
-                <iframe
-                  src="/struktur-organisasi-2026-2027.pdf#view=FitH"
-                  title="Struktur Organisasi SDIT Muhammadiyah Al-Kautsar 2026/2027"
-                />
-              </div>
-              <p className="document-fallback">
-                <FileText size={16} />
-                Pratinjau tidak tampil?{" "}
-                <a
-                  href="/struktur-organisasi-2026-2027.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
+              <div className="tab-bar" role="tablist">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={orgTab === "pengurus"}
+                  className={`tab-btn ${orgTab === "pengurus" ? "is-active" : ""}`}
+                  onClick={() => setOrgTab("pengurus")}
                 >
-                  buka dokumen di tab baru
-                </a>
-                .
+                  Pimpinan &amp; Pengurus ({pengurus.length})
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={orgTab === "guru"}
+                  className={`tab-btn ${orgTab === "guru" ? "is-active" : ""}`}
+                  onClick={() => setOrgTab("guru")}
+                >
+                  Wali Kelas &amp; Karyawan
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={orgTab === "bagan"}
+                  className={`tab-btn ${orgTab === "bagan" ? "is-active" : ""}`}
+                  onClick={() => setOrgTab("bagan")}
+                >
+                  Bagan PDF
+                </button>
+              </div>
+
+              {orgTab === "pengurus" && (
+                <>
+                  {pengurus.length === 0 ? (
+                    <p style={{ color: "var(--text-muted)" }}>
+                      Data pengurus belum tersedia.
+                    </p>
+                  ) : (
+                    <>
+                      <div className="pengurus-grid">
+                        {visiblePengurus.map((orang) => (
+                          <article key={orang.id} className="pengurus-card">
+                            <div className="pengurus-avatar-wrap">
+                              {orang.foto ? (
+                                <img
+                                  src={orang.foto}
+                                  alt={orang.nama}
+                                  className="pengurus-photo"
+                                />
+                              ) : (
+                                <div
+                                  className="pengurus-initials"
+                                  aria-hidden="true"
+                                >
+                                  {getInitials(orang.nama)}
+                                </div>
+                              )}
+                            </div>
+                            <div className="pengurus-info">
+                              <h3>{orang.nama}</h3>
+                              <p className="pengurus-role">{orang.jabatan}</p>
+                              {orang.periode && (
+                                <span className="pengurus-period">
+                                  {orang.periode}
+                                </span>
+                              )}
+                            </div>
+                          </article>
+                        ))}
+                      </div>
+
+                      {pengurus.length > 9 && (
+                        <div style={{ marginTop: "1.1rem", textAlign: "center" }}>
+                          <button
+                            type="button"
+                            className="btn btn-outline btn-sm"
+                            onClick={() => setShowAllPengurus((prev) => !prev)}
+                          >
+                            {showAllPengurus ? (
+                              <>
+                                Tampilkan pimpinan inti <ChevronUp size={15} />
+                              </>
+                            ) : (
+                              <>
+                                Lihat seluruh koordinator &amp; staf TU (
+                                {pengurus.length}) <ChevronDown size={15} />
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </>
+              )}
+
+              {orgTab === "guru" && (
+                <>
+                  <div className="rombel-grid">
+                    {WALI_KELAS_2627.map((item) => (
+                      <div key={item.kelas} className="rombel-item">
+                        <span className="badge badge-terbit">
+                          Kelas {item.kelas}
+                        </span>
+                        <span>{item.nama}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="karyawan-grid">
+                    {KARYAWAN_2627.map((grup) => (
+                      <div key={grup.unit} className="karyawan-box">
+                        <h3>{grup.unit}</h3>
+                        <ol>
+                          {grup.anggota.map((nama) => (
+                            <li key={nama}>{nama}</li>
+                          ))}
+                        </ol>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {orgTab === "bagan" && (
+                <>
+                  <div className="organization-document-preview">
+                    <iframe
+                      src="/struktur-organisasi-2026-2027.pdf#view=FitH"
+                      title="Struktur Organisasi SDIT Muhammadiyah Al-Kautsar 2026/2027"
+                    />
+                  </div>
+                  <p className="document-fallback">
+                    <FileText size={15} />
+                    Pratinjau tidak tampil?{" "}
+                    <a
+                      href="/struktur-organisasi-2026-2027.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      buka di tab baru
+                    </a>
+                    .
+                  </p>
+                </>
+              )}
+
+              <p className="source-wm">
+                Sumber: Dokumen Struktur Organisasi SDIT Muhammadiyah Al-Kautsar
+                TA 2026/2027.
               </p>
             </section>
           </div>

@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { apiFetch } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { ErrorState, LoadingState } from "../components/StatusBox";
+import RichProse from "../components/RichProse";
 import NotFoundPage from "./NotFoundPage";
 
 export default function LayananDetailPage() {
@@ -24,10 +25,10 @@ export default function LayananDetailPage() {
 
   usePageMeta(
     notFound
-      ? "404 — Layanan Tidak Ditemukan"
+      ? "404: Layanan Tidak Ditemukan"
       : item?.nama || "Detail Layanan",
     item?.ringkasan ||
-      "Informasi lengkap program dan layanan SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
+      "Informasi program dan layanan SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
   );
 
   useEffect(() => {
@@ -59,7 +60,7 @@ export default function LayananDetailPage() {
     return (
       <NotFoundPage
         title="Layanan Tidak Ditemukan"
-        description="Program atau layanan dengan alamat tersebut tidak tersedia di website ini."
+        description="Program atau layanan dengan alamat tersebut tidak tersedia."
         backTo="/layanan"
         backLabel="Lihat Semua Layanan"
       />
@@ -68,9 +69,9 @@ export default function LayananDetailPage() {
 
   return (
     <div className="container section">
-      <div style={{ marginBottom: "1.25rem" }}>
+      <div style={{ marginBottom: "1.2rem" }}>
         <Link to="/layanan" className="btn btn-outline btn-sm">
-          <ArrowLeft size={14} /> Kembali ke Daftar Layanan
+          <ArrowLeft size={14} /> Kembali ke Layanan
         </Link>
       </div>
 
@@ -82,38 +83,38 @@ export default function LayananDetailPage() {
           onRetry={() => setReloadKey((k) => k + 1)}
         />
       ) : (
-        <article className="panel" style={{ maxWidth: "860px" }}>
+        <article className="panel" style={{ maxWidth: "820px" }}>
           <h1>{item.nama}</h1>
-          <p style={{ color: "var(--text-muted)", fontSize: "1.05rem" }}>
+          <p style={{ color: "var(--text-muted)", fontSize: "1rem" }}>
             {item.ringkasan}
           </p>
 
           {item.gambar && (
             <div
               className="card-img-wrap"
-              style={{ borderRadius: "14px", margin: "1.5rem 0" }}
+              style={{ borderRadius: "10px", margin: "1.25rem 0" }}
             >
               <img src={item.gambar} alt={item.nama} />
             </div>
           )}
 
-          <div className="prose" style={{ marginTop: "1.25rem" }}>
-            {item.deskripsi}
+          <div style={{ marginTop: "1rem" }}>
+            <RichProse text={item.deskripsi} />
           </div>
 
           <hr
             style={{
               border: 0,
               borderTop: "1px solid var(--border)",
-              margin: "2rem 0 1.25rem",
+              margin: "1.75rem 0 1.15rem",
             }}
           />
-          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-            <Link to="/kontak" className="btn btn-primary">
+          <div style={{ display: "flex", gap: "0.65rem", flexWrap: "wrap" }}>
+            <Link to="/kontak" className="btn btn-primary btn-sm">
               Tanyakan Program Ini
             </Link>
-            <Link to="/layanan" className="btn btn-outline">
-              Lihat Layanan Lainnya
+            <Link to="/layanan" className="btn btn-outline btn-sm">
+              Layanan Lainnya
             </Link>
           </div>
         </article>

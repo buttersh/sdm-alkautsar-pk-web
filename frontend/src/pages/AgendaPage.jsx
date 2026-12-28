@@ -3,40 +3,30 @@ import { Calendar, MapPin } from "lucide-react";
 import { apiFetch, formatTanggal } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { ErrorState, LoadingState } from "../components/StatusBox";
+import RichProse from "../components/RichProse";
 
 function AgendaCard({ item, isUpcoming }) {
   return (
-    <article className="card">
-      <div className="card-body">
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: "0.5rem",
-            marginBottom: "0.5rem",
-            flexWrap: "wrap",
-          }}
+    <article className="agenda-card">
+      <div className="agenda-card-top">
+        <span className="card-meta" style={{ marginBottom: 0 }}>
+          <Calendar size={13} />
+          {formatTanggal(item.waktu_mulai, true)} WIB
+        </span>
+        <span
+          className={`badge ${isUpcoming ? "badge-terbit" : "badge-draf"}`}
         >
-          <span className="card-meta" style={{ marginBottom: 0 }}>
-            <Calendar size={14} />
-            {formatTanggal(item.waktu_mulai, true)} WIB
-          </span>
-          <span
-            className={`badge ${isUpcoming ? "badge-terbit" : "badge-draf"}`}
-          >
-            {isUpcoming ? "Akan Datang" : "Sudah Terlaksana"}
-          </span>
-        </div>
-        <h3 className="card-title">{item.nama_kegiatan}</h3>
-        <p className="card-meta">
-          <MapPin size={14} />
-          <span>{item.tempat}</span>
-        </p>
-        {item.keterangan && (
-          <p className="card-text prose">{item.keterangan}</p>
-        )}
+          {isUpcoming ? "Akan Datang" : "Terlaksana"}
+        </span>
       </div>
+      <h3>{item.nama_kegiatan}</h3>
+      <div className="card-meta" style={{ marginBottom: "0.15rem" }}>
+        <MapPin size={13} />
+        <span>{item.tempat}</span>
+      </div>
+      {item.keterangan && (
+        <RichProse text={item.keterangan} className="card-text" />
+      )}
     </article>
   );
 }
@@ -53,7 +43,7 @@ export default function AgendaPage() {
 
   usePageMeta(
     "Agenda Kegiatan",
-    "Jadwal kegiatan mendatang dan arsip kegiatan terlaksana SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
+    "Jadwal kegiatan mendatang dan arsip kegiatan SDIT Muhammadiyah Al-Kautsar Gumpang Kartasura."
   );
 
   useEffect(() => {
@@ -96,45 +86,35 @@ export default function AgendaPage() {
       <section className="page-hero">
         <div className="container">
           <h1>Agenda Kegiatan</h1>
-          <p>
-            Pantau jadwal kegiatan sekolah yang akan datang maupun dokumentasi
-            agenda yang telah terlaksana.
-          </p>
+          <p>Jadwal kegiatan mendatang dan arsip kegiatan yang sudah berjalan.</p>
         </div>
       </section>
 
       <div className="container section">
-        <div
-          style={{
-            display: "flex",
-            gap: "0.65rem",
-            marginBottom: "2rem",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="tab-bar" role="tablist">
           <button
             type="button"
-            className={`btn ${
-              filter === "semua" ? "btn-primary" : "btn-outline"
-            }`}
+            role="tab"
+            aria-selected={filter === "semua"}
+            className={`tab-btn ${filter === "semua" ? "is-active" : ""}`}
             onClick={() => setFilter("semua")}
           >
             Semua ({akanDatang.length + selesai.length})
           </button>
           <button
             type="button"
-            className={`btn ${
-              filter === "akan-datang" ? "btn-primary" : "btn-outline"
-            }`}
+            role="tab"
+            aria-selected={filter === "akan-datang"}
+            className={`tab-btn ${filter === "akan-datang" ? "is-active" : ""}`}
             onClick={() => setFilter("akan-datang")}
           >
             Akan Datang ({akanDatang.length})
           </button>
           <button
             type="button"
-            className={`btn ${
-              filter === "selesai" ? "btn-primary" : "btn-outline"
-            }`}
+            role="tab"
+            aria-selected={filter === "selesai"}
+            className={`tab-btn ${filter === "selesai" ? "is-active" : ""}`}
             onClick={() => setFilter("selesai")}
           >
             Sudah Terlaksana ({selesai.length})
@@ -146,19 +126,16 @@ export default function AgendaPage() {
         ) : error ? (
           <ErrorState message={error} onRetry={handleRetry} />
         ) : (
-          <div style={{ display: "grid", gap: "2.75rem" }}>
+          <div style={{ display: "grid", gap: "2.25rem" }}>
             {(filter === "semua" || filter === "akan-datang") && (
               <section>
                 <div className="section-head">
                   <div>
                     <h2>Agenda Akan Datang</h2>
-                    <p>Diurutkan dari jadwal kegiatan terdekat.</p>
                   </div>
                 </div>
                 {akanDatang.length === 0 ? (
-                  <div className="panel">
-                    Belum ada agenda mendatang yang terjadwal.
-                  </div>
+                  <div className="panel">Belum ada agenda mendatang.</div>
                 ) : (
                   <div className="card-grid-2">
                     {akanDatang.map((item) => (
@@ -174,13 +151,10 @@ export default function AgendaPage() {
                 <div className="section-head">
                   <div>
                     <h2>Agenda Sudah Terlaksana</h2>
-                    <p>Diurutkan dari kegiatan terbaru yang telah berlangsung.</p>
                   </div>
                 </div>
                 {selesai.length === 0 ? (
-                  <div className="panel">
-                    Belum ada riwayat agenda yang terlaksana.
-                  </div>
+                  <div className="panel">Belum ada riwayat agenda.</div>
                 ) : (
                   <div className="card-grid-2">
                     {selesai.map((item) => (
