@@ -118,6 +118,10 @@ USE_TZ = True
 
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+# Di lingkungan serverless (seperti Vercel) yang tidak menjalankan collectstatic
+# saat build, izinkan WhiteNoise membaca file statis langsung dari app finders
+# (django.contrib.admin, rest_framework, dll.) bila folder staticfiles belum terisi.
+WHITENOISE_USE_FINDERS = not (STATIC_ROOT.exists() and any(STATIC_ROOT.iterdir()))
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
